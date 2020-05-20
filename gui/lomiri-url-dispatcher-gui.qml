@@ -3,7 +3,7 @@ import Ubuntu.Components 1.3
 import Ubuntu.Components.ListItems 1.3
 
 MainView {
-	applicationName: "url-dispatcher-gui"
+	applicationName: "lomiri-url-dispatcher-gui"
 
 	Page {
 		header: PageHeader {

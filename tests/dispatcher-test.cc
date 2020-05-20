@@ -21,7 +21,7 @@
 #include <gtest/gtest.h>
 #include <libdbustest/dbus-test.h>
 #include "dispatcher.h"
-#include "ubuntu-app-launch-mock.h"
+#include "lomiri-app-launch-mock.h"
 #include "overlay-tracker-mock.h"
 #include "url-db.h"
 #include "apparmor-mock.h"
@@ -89,7 +89,7 @@ class DispatcherTest : public ::testing::Test
 
 			g_main_loop_unref(mainloop);
 
-			ubuntu_app_launch_mock_clear_last_app_id();
+			lomiri_app_launch_mock_clear_last_app_id();
 
 			/* let other threads settle */
 			g_usleep(500000);
@@ -117,9 +117,9 @@ TEST_F(DispatcherTest, AppIdTest)
 	ASSERT_STREQ("foobar_baz_1.2.3", out_appid);
 
 	dispatcher_send_to_app(out_appid, out_url);
-	EXPECT_STREQ("foobar_baz_1.2.3", ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
-	ubuntu_app_launch_mock_clear_last_version();
+	EXPECT_STREQ("foobar_baz_1.2.3", lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
+	lomiri_app_launch_mock_clear_last_version();
 	g_clear_pointer(&out_appid, g_free);
 	out_url = nullptr;
 
@@ -129,8 +129,8 @@ TEST_F(DispatcherTest, AppIdTest)
 	EXPECT_STREQ(nullptr, out_appid);
 	EXPECT_EQ(nullptr, out_url);
 
-	ubuntu_app_launch_mock_clear_last_app_id();
-	ubuntu_app_launch_mock_clear_last_version();
+	lomiri_app_launch_mock_clear_last_app_id();
+	lomiri_app_launch_mock_clear_last_version();
 	g_clear_pointer(&out_appid, g_free);
 	out_url = nullptr;
 
@@ -140,9 +140,9 @@ TEST_F(DispatcherTest, AppIdTest)
 	EXPECT_EQ(nullptr, out_url);
 
 	dispatcher_send_to_app(out_appid, out_url);
-	EXPECT_STREQ("container-id_org.canonical.app1_0.0", ubuntu_app_launch_mock_get_last_app_id());
+	EXPECT_STREQ("container-id_org.canonical.app1_0.0", lomiri_app_launch_mock_get_last_app_id());
 
-	ubuntu_app_launch_mock_clear_last_app_id();
+	lomiri_app_launch_mock_clear_last_app_id();
 	g_clear_pointer(&out_appid, g_free);
 	out_url = nullptr;
 }
@@ -155,32 +155,32 @@ TEST_F(DispatcherTest, ApplicationTest)
 	/* Good sanity check */
 	dispatcher_url_to_appid("application:///foo.desktop", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_STREQ("foo", ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_STREQ("foo", lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	/* No .desktop */
 	dispatcher_url_to_appid("application:///foo", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_TRUE(nullptr == ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_TRUE(nullptr == lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	/* Missing a / */
 	dispatcher_url_to_appid("application://foo.desktop", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_TRUE(nullptr == ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_TRUE(nullptr == lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	/* Good with hyphens */
 	dispatcher_url_to_appid("application:///my-really-cool-app.desktop", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_STREQ("my-really-cool-app", ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_STREQ("my-really-cool-app", lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	/* Good Click Style */
 	dispatcher_url_to_appid("application:///com.test.foo_bar-app_0.3.4.desktop", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_STREQ("com.test.foo_bar-app_0.3.4", ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_STREQ("com.test.foo_bar-app_0.3.4", lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	return;
 }
@@ -208,14 +208,14 @@ TEST_F(DispatcherTest, CalendarTest)
 	/* Base Calendar */
 	dispatcher_url_to_appid("calendar:///?starttime=196311221830Z", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_STREQ("com.ubuntu.calendar_calendar_9.8.2343", ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_STREQ("com.ubuntu.calendar_calendar_9.8.2343", lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	/* Two Slash, nothing else */
 	dispatcher_url_to_appid("calendar://", &out_appid, &out_url);
 	dispatcher_send_to_app(out_appid, out_url);
-	ASSERT_STREQ("com.ubuntu.calendar_calendar_9.8.2343", ubuntu_app_launch_mock_get_last_app_id());
-	ubuntu_app_launch_mock_clear_last_app_id();
+	ASSERT_STREQ("com.ubuntu.calendar_calendar_9.8.2343", lomiri_app_launch_mock_get_last_app_id());
+	lomiri_app_launch_mock_clear_last_app_id();
 
 	return;
 }
@@ -302,9 +302,9 @@ TEST_F(DispatcherTest, IntentTest)
 
 DbusTestDbusMock * setupPidMock()
 {
-    auto mock = dbus_test_dbus_mock_new("com.canonical.UnityDash");
+    auto mock = dbus_test_dbus_mock_new("com.lomiri.LomiriDash");
 
-    dbus_test_task_set_name(DBUS_TEST_TASK(mock), "UnityDash");
+    dbus_test_task_set_name(DBUS_TEST_TASK(mock), "LomiriDash");
     dbus_test_task_run(DBUS_TEST_TASK(mock));
 
     return mock;

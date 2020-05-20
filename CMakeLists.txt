@@ -1,4 +1,4 @@
-project(url-dispatcher C CXX)
+project(lomiri-url-dispatcher C CXX)
 cmake_minimum_required(VERSION 2.8.9)
 
 string(TOLOWER "${CMAKE_BUILD_TYPE}" cmake_build_type_lower) # Build types should always be lowercase but sometimes they are not.
@@ -48,8 +48,8 @@ if (${werror})
   set(CMAKE_C_FLAGS "${CMAKE_CXX_FLAGS} -Werror")
 endif()
 
-pkg_check_modules(UBUNTU_APP_LAUNCH REQUIRED ubuntu-app-launch-3>=0.5)
-include_directories(${UBUNTU_APP_LAUNCH_INCLUDE_DIRS})
+pkg_check_modules(LOMIRI_APP_LAUNCH REQUIRED lomiri-app-launch-0>=0)
+include_directories(${LOMIRI_APP_LAUNCH_INCLUDE_DIRS})
 
 pkg_check_modules(GLIB2 REQUIRED glib-2.0)
 include_directories(${GLIB2_INCLUDE_DIRS})
@@ -97,7 +97,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -fPIC")
 
 add_subdirectory(data)
 add_subdirectory(service)
-add_subdirectory(liburl-dispatcher)
+add_subdirectory(liblomiri-url-dispatcher)
 add_subdirectory(tools)
 add_subdirectory(gui)
 add_subdirectory(po)

@@ -18,7 +18,7 @@
  */
 
 #include "overlay-tracker-mir.h"
-#include <ubuntu-app-launch.h>
+#include <lomiri-app-launch.h>
 
 static const char * OVERLAY_HELPER_TYPE = "url-overlay";
 static const char * BAD_URL_HELPER_TYPE = "bad-url";
@@ -27,13 +27,13 @@ static const char * BAD_URL_APP_ID = "url-dispatcher-bad-url-helper";
 OverlayTrackerMir::OverlayTrackerMir () 
 	: thread([this] {
 		/* Setup Helper Observer */
-		ubuntu_app_launch_observer_add_helper_stop(overlayHelperStoppedStatic, OVERLAY_HELPER_TYPE, this);
-		ubuntu_app_launch_observer_add_helper_stop(overlayHelperStoppedStatic, BAD_URL_HELPER_TYPE, this);
+		lomiri_app_launch_observer_add_helper_stop(overlayHelperStoppedStatic, OVERLAY_HELPER_TYPE, this);
+		lomiri_app_launch_observer_add_helper_stop(overlayHelperStoppedStatic, BAD_URL_HELPER_TYPE, this);
 		},
 		[this] {
 		/* Remove Helper Observer */
-		ubuntu_app_launch_observer_delete_helper_stop(overlayHelperStoppedStatic, OVERLAY_HELPER_TYPE, this);
-		ubuntu_app_launch_observer_delete_helper_stop(overlayHelperStoppedStatic, BAD_URL_HELPER_TYPE, this);
+		lomiri_app_launch_observer_delete_helper_stop(overlayHelperStoppedStatic, OVERLAY_HELPER_TYPE, this);
+		lomiri_app_launch_observer_delete_helper_stop(overlayHelperStoppedStatic, BAD_URL_HELPER_TYPE, this);
 		})
 {
 	mir = std::shared_ptr<MirConnection>([] {
@@ -93,7 +93,7 @@ OverlayTrackerMir::addOverlayCore (const char * helper_id, const char * appid, u
 		}
 
 		std::array<const char *, 2> urls { surl.c_str(), nullptr };
-		auto instance = ubuntu_app_launch_start_session_helper(helper_id, data.session.get(), data.appid.c_str(), urls.data());
+		auto instance = lomiri_app_launch_start_session_helper(helper_id, data.session.get(), data.appid.c_str(), urls.data());
 		if (instance == nullptr) {
 			g_critical("Unable to start helper for %d with appid '%s'", int(pid), data.appid.c_str());
 			return false;
@@ -132,7 +132,7 @@ OverlayTrackerMir::removeSession (const std::string &type, MirPromptSession * se
 
 	for (auto it = sessions.begin(); it != sessions.end(); it++) {
 		if (it->session.get() == session) {
-			ubuntu_app_launch_stop_multiple_helper(type.c_str(), it->appid.c_str(), it->instanceid.c_str());
+			lomiri_app_launch_stop_multiple_helper(type.c_str(), it->appid.c_str(), it->instanceid.c_str());
 			sessions.erase(it);
 			break;
 		}

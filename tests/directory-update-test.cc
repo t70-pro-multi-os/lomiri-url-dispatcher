@@ -153,7 +153,7 @@ class DirectoryUpdateTest : public ::testing::Test
 			}
 
 			if (retval > 1) {
-				g_warning("Database contains more than one instance of prtocol '%s'", protocol);
+				g_warning("Database contains more than one instance of protocol '%s'", protocol);
 				return false;
 			}
 

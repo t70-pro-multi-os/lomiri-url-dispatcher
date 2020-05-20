@@ -17,14 +17,14 @@
  *   Ted Gould <ted.gould@canonical.com>
  */
 
-#include <ubuntu-app-launch/helper.h>
+#include <lomiri-app-launch/helper.h>
 #include <glib.h>
 
 int
 main (int argc, char * argv[])
 {
     try {
-        ubuntu::app_launch::Helper::setExec({"qmlscene", QML_BAD_URL});
+        lomiri::app_launch::Helper::setExec({"qmlscene", QML_BAD_URL});
         return EXIT_SUCCESS;
     } catch (std::runtime_error &e) {
         g_warning("Unable to set helper: %s", e.what());

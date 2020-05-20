@@ -19,7 +19,7 @@
 
 #include <gio/gio.h>
 #include <glib.h>
-#include <ubuntu-app-launch.h>
+#include <lomiri-app-launch.h>
 
 gchar *
 build_exec (const gchar * appid, const gchar * directory)
@@ -65,7 +65,7 @@ build_dir (const gchar * appid)
 	gchar * package = NULL;
 
 	/* 'Parse' the App ID */
-	if (!ubuntu_app_launch_app_id_parse(appid, &package, NULL, NULL)) {
+	if (!lomiri_app_launch_app_id_parse(appid, &package, NULL, NULL)) {
 		g_warning("Unable to parse App ID: '%s'", appid);
 		return NULL;
 	}
@@ -107,7 +107,7 @@ main (int argc, char * argv[])
 	GDBusConnection * bus = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, NULL);
 	g_return_val_if_fail(bus != NULL, -1);
 
-	gboolean sended = ubuntu_app_launch_helper_set_exec(exec, dir);
+	gboolean sended = lomiri_app_launch_helper_set_exec(exec, dir);
 	g_free(exec);
 	g_free(dir);
 

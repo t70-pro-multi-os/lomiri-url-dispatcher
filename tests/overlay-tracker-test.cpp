@@ -23,7 +23,7 @@
 #include <libdbustest/dbus-test.h>
 
 #include "overlay-tracker-mir.h"
-#include "ubuntu-app-launch-mock.h"
+#include "lomiri-app-launch-mock.h"
 #include "mir-mock.h"
 
 class OverlayTrackerTest : public ::testing::Test
@@ -68,15 +68,15 @@ TEST_F(OverlayTrackerTest, AddOverlay) {
 
 	EXPECT_EQ(5, mir_mock_last_trust_pid);
 
-	EXPECT_STREQ("url-overlay", ubuntu_app_launch_mock_last_start_session_helper);
-	EXPECT_STREQ("app-id", ubuntu_app_launch_mock_last_start_session_appid);
-	EXPECT_STREQ("http://no-name-yet.com", ubuntu_app_launch_mock_last_start_session_uris[0]);
+	EXPECT_STREQ("url-overlay", lomiri_app_launch_mock_last_start_session_helper);
+	EXPECT_STREQ("app-id", lomiri_app_launch_mock_last_start_session_appid);
+	EXPECT_STREQ("http://no-name-yet.com", lomiri_app_launch_mock_last_start_session_uris[0]);
 
 	delete tracker;
 
-	EXPECT_STREQ("url-overlay", ubuntu_app_launch_mock_last_stop_helper);
-	EXPECT_STREQ("app-id", ubuntu_app_launch_mock_last_stop_appid);
-	EXPECT_STREQ("instance", ubuntu_app_launch_mock_last_stop_instance);
+	EXPECT_STREQ("url-overlay", lomiri_app_launch_mock_last_stop_helper);
+	EXPECT_STREQ("app-id", lomiri_app_launch_mock_last_stop_appid);
+	EXPECT_STREQ("instance", lomiri_app_launch_mock_last_stop_instance);
 }
 
 TEST_F(OverlayTrackerTest, OverlayABunch) {
@@ -91,7 +91,7 @@ TEST_F(OverlayTrackerTest, OverlayABunch) {
 		tracker.addOverlay(name.c_str(), pid, "http://ubuntu.com/releases");
 
 		EXPECT_EQ(pid, mir_mock_last_trust_pid);
-		EXPECT_EQ(name, ubuntu_app_launch_mock_last_start_session_appid);
+		EXPECT_EQ(name, lomiri_app_launch_mock_last_start_session_appid);
 	}
 }
 
@@ -101,12 +101,12 @@ ualStop (const char * helper_type, std::function<bool(OverlayTrackerMir *)> addF
 	auto tracker = new OverlayTrackerMir();
 
 	/* Call with the overlay before it is set */
-	ubuntu_app_launch_mock_observer_helper_stop_func("app-id", "instance", helper_type, ubuntu_app_launch_mock_observer_helper_stop_user_data);
+	lomiri_app_launch_mock_observer_helper_stop_func("app-id", "instance", helper_type, lomiri_app_launch_mock_observer_helper_stop_user_data);
 
 	EXPECT_TRUE(addFunc(tracker));
 
 	mir_mock_last_released_session = nullptr;
-	ubuntu_app_launch_mock_observer_helper_stop_func("app-id", "instance", helper_type, ubuntu_app_launch_mock_observer_helper_stop_user_data);
+	lomiri_app_launch_mock_observer_helper_stop_func("app-id", "instance", helper_type, lomiri_app_launch_mock_observer_helper_stop_user_data);
 
 	delete tracker;
 
@@ -125,9 +125,9 @@ TEST_F(OverlayTrackerTest, UALSignalStop) {
 void
 mirStop (const char * helper_type, const char * appid, std::function<bool(OverlayTrackerMir *)> addFunc)
 {
-	g_clear_pointer(&ubuntu_app_launch_mock_last_stop_helper, g_free);
-	g_clear_pointer(&ubuntu_app_launch_mock_last_stop_appid, g_free);
-	g_clear_pointer(&ubuntu_app_launch_mock_last_stop_instance, g_free);
+	g_clear_pointer(&lomiri_app_launch_mock_last_stop_helper, g_free);
+	g_clear_pointer(&lomiri_app_launch_mock_last_stop_appid, g_free);
+	g_clear_pointer(&lomiri_app_launch_mock_last_stop_instance, g_free);
 
 	auto tracker = new OverlayTrackerMir();
 
@@ -141,9 +141,9 @@ mirStop (const char * helper_type, const char * appid, std::function<bool(Overla
 
 	delete tracker;
 
-	EXPECT_STREQ(helper_type, ubuntu_app_launch_mock_last_stop_helper);
-	EXPECT_STREQ(appid, ubuntu_app_launch_mock_last_stop_appid);
-	EXPECT_STREQ("instance", ubuntu_app_launch_mock_last_stop_instance);
+	EXPECT_STREQ(helper_type, lomiri_app_launch_mock_last_stop_helper);
+	EXPECT_STREQ(appid, lomiri_app_launch_mock_last_stop_appid);
+	EXPECT_STREQ("instance", lomiri_app_launch_mock_last_stop_instance);
 }
 
 TEST_F(OverlayTrackerTest, MirSignalStop) {

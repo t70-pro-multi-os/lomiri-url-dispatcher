@@ -19,7 +19,7 @@ import Ubuntu.Components 1.0
 import Ubuntu.Components.Popups 1.0
 
 MainView {
-	applicationName: "com.canonical.url-dispatcher.bad-url-prompt"
+	applicationName: "com.lomiri.url-dispatcher.bad-url-prompt"
 	automaticOrientation: true
 	backgroundColor: "transparent"
 	anchors.fill: parent

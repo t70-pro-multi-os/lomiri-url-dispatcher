@@ -3,7 +3,7 @@
 
 # Mostly unconfined. Don't allow capability or any mount rules. Also ensure that
 # exec inherits from this profile
-profile url-dispatcher-bad-url-helper (attach_disconnected) {
+profile lomiri-url-dispatcher-bad-url-helper (attach_disconnected) {
   network,
   / rwkl,
   /** rwlkm,

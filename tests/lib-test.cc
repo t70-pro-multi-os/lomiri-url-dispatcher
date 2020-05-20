@@ -19,7 +19,7 @@
 
 #include <gio/gio.h>
 #include <gtest/gtest.h>
-#include <liburl-dispatcher/url-dispatcher.h>
+#include <liblomiri-url-dispatcher/lomiri-url-dispatcher.h>
 #include <libdbustest/dbus-test.h>
 
 class LibTest : public ::testing::Test
@@ -33,8 +33,8 @@ class LibTest : public ::testing::Test
 		virtual void SetUp() {
 			service = dbus_test_service_new(nullptr);
 
-			mock = dbus_test_dbus_mock_new("com.canonical.URLDispatcher");
-			obj = dbus_test_dbus_mock_get_object(mock, "/com/canonical/URLDispatcher", "com.canonical.URLDispatcher", nullptr);
+			mock = dbus_test_dbus_mock_new("com.lomiri.URLDispatcher");
+			obj = dbus_test_dbus_mock_get_object(mock, "/com/lomiri/URLDispatcher", "com.lomiri.URLDispatcher", nullptr);
 
 			dbus_test_dbus_mock_object_add_method(mock, obj,
 				"DispatchURL",
@@ -85,7 +85,7 @@ simple_cb (const gchar * /*url*/, gboolean /*success*/, gpointer user_data)
 TEST_F(LibTest, BaseTest) {
 	GMainLoop * main = g_main_loop_new(nullptr, FALSE);
 
-	url_dispatch_send("foo://bar/barish", simple_cb, main);
+	lomiri_url_dispatch_send("foo://bar/barish", simple_cb, main);
 
 	/* Give it some time to send and reply */
 	g_main_loop_run(main);
@@ -120,7 +120,7 @@ TEST_F(LibTest, NoMain) {
 TEST_F(LibTest, RestrictedTest) {
 	GMainLoop * main = g_main_loop_new(nullptr, FALSE);
 
-	url_dispatch_send_restricted("foo://bar/barish", "bar-package", simple_cb, main);
+	lomiri_url_dispatch_send_restricted("foo://bar/barish", "bar-package", simple_cb, main);
 
 	/* Give it some time to send and reply */
 	g_main_loop_run(main);
@@ -143,7 +143,7 @@ TEST_F(LibTest, TestTest) {
 		nullptr
 	};
 
-	gchar ** appids = url_dispatch_url_appid(urls);
+	gchar ** appids = lomiri_url_dispatch_url_appid(urls);
 
 	EXPECT_EQ(1, g_strv_length(appids));
 	EXPECT_STREQ("appid", appids[0]);

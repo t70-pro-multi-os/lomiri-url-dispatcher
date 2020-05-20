@@ -32,7 +32,7 @@ url_db_create_database ()
 		cachedir = g_get_user_cache_dir();
 	}
 
-	gchar * urldispatchercachedir = g_build_filename(cachedir, "url-dispatcher", NULL);
+	gchar * urldispatchercachedir = g_build_filename(cachedir, "lomiri-url-dispatcher", NULL);
 	if (!g_file_test(urldispatchercachedir, G_FILE_TEST_EXISTS | G_FILE_TEST_IS_DIR)) {
 		gint cachedirokay = g_mkdir_with_parents(urldispatchercachedir, 1 << 6 | 1 << 7 | 1 << 8); // 700
 

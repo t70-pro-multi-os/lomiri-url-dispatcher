@@ -11,8 +11,8 @@ include_directories(${CMAKE_CURRENT_BINARY_DIR})
 add_library(mock-lib STATIC
 	apparmor-mock.h
 	apparmor-mock.c
-	ubuntu-app-launch-mock.h
-	ubuntu-app-launch-mock.c)
+	lomiri-app-launch-mock.h
+	lomiri-app-launch-mock.c)
 
 target_link_libraries(mock-lib
 	${GLIB2_LIBRARIES}
@@ -46,7 +46,7 @@ target_link_libraries (dispatcher-test
 	dispatcher-lib
 	mock-lib
 	gtest
-	${UBUNTU_APP_LAUNCH_LIBRARIES}
+	${LOMIRI_APP_LAUNCH_LIBRARIES}
 	${DBUSTEST_LIBRARIES}
 	${GMOCK_LIBRARIES})
 
@@ -79,14 +79,14 @@ target_link_libraries (service-test
 	dispatcher
 	gtest
 	${DBUSTEST_LIBRARIES}
-	${UBUNTU_APP_LAUNCH_LIBRARIES}
+	${LOMIRI_APP_LAUNCH_LIBRARIES}
 	${GMOCK_LIBRARIES})
 
 add_test (service-test service-test)
 
 
 ###########################
-# create db test 
+# create db test
 ###########################
 
 add_test (NAME create-db-test

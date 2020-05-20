@@ -2,7 +2,7 @@
 include(UseConstantBuilder)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
-add_definitions( -DOVERLAY_SYSTEM_DIRECTORY="${CMAKE_INSTALL_FULL_DATADIR}/url-dispatcher/url-overlays" )
+add_definitions( -DOVERLAY_SYSTEM_DIRECTORY="${CMAKE_INSTALL_FULL_DATADIR}/lomiri-url-dispatcher/url-overlays" )
 
 ###########################
 # Generated Lib
@@ -11,8 +11,8 @@ add_definitions( -DOVERLAY_SYSTEM_DIRECTORY="${CMAKE_INSTALL_FULL_DATADIR}/url-d
 add_gdbus_codegen(
   SERVICE_GENERATED
   service-iface
-  com.canonical.URLDispatcher.
-  ${CMAKE_SOURCE_DIR}/data/com.canonical.URLDispatcher.xml
+  com.lomiri.URLDispatcher.
+  ${CMAKE_SOURCE_DIR}/data/com.lomiri.URLDispatcher.xml
   NAMESPACE ServiceIface
 )
 
@@ -49,7 +49,7 @@ target_link_libraries(dispatcher-lib
 	${GOBJECT2_LIBRARIES}
 	${GIO2_LIBRARIES}
 	${SQLITE_LIBRARIES}
-	${UBUNTU_APP_LAUNCH_LIBRARIES}
+	${LOMIRI_APP_LAUNCH_LIBRARIES}
 )
 
 ###########################
@@ -85,7 +85,7 @@ include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
 add_executable(service-exec service.cpp)
 
-set_target_properties(service-exec PROPERTIES OUTPUT_NAME "url-dispatcher")
+set_target_properties(service-exec PROPERTIES OUTPUT_NAME "lomiri-url-dispatcher")
 
 target_link_libraries(service-exec dispatcher-lib)
 
@@ -94,7 +94,7 @@ target_link_libraries(service-exec dispatcher-lib)
 ###########################
 
 add_executable(update-directory update-directory.c)
-set_target_properties(update-directory PROPERTIES OUTPUT_NAME "update-directory")
+set_target_properties(update-directory PROPERTIES OUTPUT_NAME "lomiri-update-directory")
 target_link_libraries(update-directory ${GIO2_LIBRARIES} ${JSONGLIB_LIBRARIES} url-db-lib)
 
 ###########################
@@ -112,7 +112,7 @@ set_property(
 
 install(
   TARGETS service-exec update-directory
-  RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_LIBEXECDIR}/url-dispatcher"
+  RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-url-dispatcher"
 )
 
 ###########################

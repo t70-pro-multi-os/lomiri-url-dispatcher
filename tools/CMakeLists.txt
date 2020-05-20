@@ -3,25 +3,25 @@
 # URL Dispatcher
 ###########################
 
-include_directories(${CMAKE_SOURCE_DIR}/liburl-dispatcher)
+include_directories(${CMAKE_SOURCE_DIR}/liblomiri-url-dispatcher)
 
-add_executable(url-dispatcher url-dispatcher.cpp)
+add_executable(lomiri-url-dispatcher url-dispatcher.cpp)
 
-target_link_libraries(url-dispatcher
+target_link_libraries(lomiri-url-dispatcher
   dispatcher
 )
 
 install(
-  TARGETS url-dispatcher
+  TARGETS lomiri-url-dispatcher
   RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
 )
 
 install(
-  PROGRAMS url-dispatcher-dump
+  PROGRAMS lomiri-url-dispatcher-dump
   DESTINATION "${CMAKE_INSTALL_BINDIR}"
 )
 
 ##########################
 # Coverage
 ###########################
-set_property(GLOBAL APPEND PROPERTY COVERAGE_TARGETS url-dispatcher)
+set_property(GLOBAL APPEND PROPERTY COVERAGE_TARGETS lomiri-url-dispatcher)

@@ -16,10 +16,10 @@
  */
 
 #include <gio/gio.h>
-#include <liburl-dispatcher/url-dispatcher.h>
+#include <liblomiri-url-dispatcher/lomiri-url-dispatcher.h>
 
 int
 main (int argc, char * argv[]) {
-	url_dispatch_send("foo://bar/barish", NULL, NULL);
+	lomiri_url_dispatch_send("foo://bar/barish", NULL, NULL);
 	return 0;
 }

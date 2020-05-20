@@ -18,7 +18,7 @@
  */
 
 #include <gio/gio.h>
-#include <ubuntu-app-launch.h>
+#include <lomiri-app-launch.h>
 #include "dispatcher.h"
 #include "service-iface.h"
 #include "url-db.h"
@@ -26,7 +26,7 @@
 /* Globals */
 static OverlayTracker * tracker = NULL;
 static GCancellable * cancellable = NULL;
-static ServiceIfaceComCanonicalURLDispatcher * skel = NULL;
+static ServiceIfaceComLomiriURLDispatcher * skel = NULL;
 static GRegex * applicationre = NULL;
 static GRegex * appidre = NULL;
 static GRegex * genericre = NULL;
@@ -45,8 +45,8 @@ G_DEFINE_QUARK(url_dispatcher, url_dispatcher_error)
 static void
 register_dbus_errors ()
 {
-	g_dbus_error_register_error(url_dispatcher_error_quark(), ERROR_BAD_URL, "com.canonical.URLDispatcher.BadURL");
-	g_dbus_error_register_error(url_dispatcher_error_quark(), ERROR_RESTRICTED_URL, "com.canonical.URLDispatcher.RestrictedURL");
+	g_dbus_error_register_error(url_dispatcher_error_quark(), ERROR_BAD_URL, "com.lomiri.URLDispatcher.BadURL");
+	g_dbus_error_register_error(url_dispatcher_error_quark(), ERROR_RESTRICTED_URL, "com.lomiri.URLDispatcher.RestrictedURL");
 	return;
 }
 
@@ -160,9 +160,9 @@ send_to_dash (const gchar * url)
 	g_dbus_connection_emit_signal(bus,
 		NULL, /* destination */
 		"/", /* path */
-		"com.canonical.UbuntuAppLaunch", /* interface */
-		"UnityFocusRequest", /* signal */
-		g_variant_new("(s)", "unity8-dash"),
+		"com.lomiri.LomiriAppLaunch", /* interface */
+		"LomiriFocusRequest", /* signal */
+		g_variant_new("(s)", "lomiri-dash"),
 		NULL);
 
 	GVariantBuilder opendata;
@@ -174,8 +174,8 @@ send_to_dash (const gchar * url)
 
 	/* Using the FD.o Application interface */
 	g_dbus_connection_call(bus,
-		"com.canonical.UnityDash",
-		"/unity8_2ddash",
+		"com.lomiri.LomiriDash",
+		"/lomiri_2ddash",
 		"org.freedesktop.Application",
 		"Open",
 		g_variant_builder_end(&opendata),
@@ -195,7 +195,7 @@ dispatcher_send_to_app (const gchar * app_id, const gchar * url)
 {
 	g_debug("Emitting 'application-start' for APP_ID='%s' and URLS='%s'", app_id, url);
 
-	if (g_strcmp0(app_id, "unity8-dash") == 0) {
+	if (g_strcmp0(app_id, "lomiri-dash") == 0) {
 		return send_to_dash(url);
 	}
 
@@ -204,7 +204,7 @@ dispatcher_send_to_app (const gchar * app_id, const gchar * url)
 		NULL
 	};
 
-	if (!ubuntu_app_launch_start_application(app_id, urls)) {
+	if (!lomiri_app_launch_start_application(app_id, urls)) {
 		g_warning("Unable to start application '%s' with URL '%s'", app_id, url);
 	}
 
@@ -291,7 +291,7 @@ dispatcher_appid_restrict (const gchar * appid, const gchar * package)
 	gchar * appackage = NULL;
 	gboolean match = FALSE;
 
-	if (ubuntu_app_launch_app_id_parse(appid, &appackage, NULL, NULL)) {
+	if (lomiri_app_launch_app_id_parse(appid, &appackage, NULL, NULL)) {
 		/* Click application */
 		match = (g_strcmp0(package, appackage) == 0);
 	} else {
@@ -438,11 +438,11 @@ dispatcher_url_to_appid (const gchar * url, gchar ** out_appid, const gchar ** o
 		gchar * version = g_match_info_fetch(appidmatch, 3);
 		gboolean retval = FALSE;
 
-		*out_appid = ubuntu_app_launch_triplet_to_app_id(package, app, version);
+		*out_appid = lomiri_app_launch_triplet_to_app_id(package, app, version);
 		if (*out_appid != NULL) {
 			/* Look at the current version of the app and ensure
 			   we're not asking for an older version */
-			gchar * testappid = ubuntu_app_launch_triplet_to_app_id(package, app, NULL);
+			gchar * testappid = lomiri_app_launch_triplet_to_app_id(package, app, NULL);
 			if (g_strcmp0(*out_appid, testappid) != 0) {
 				retval = FALSE;
 				g_clear_pointer(out_appid, g_free);
@@ -539,7 +539,7 @@ bus_got (GObject * obj, GAsyncResult * res, gpointer user_data)
 
 	register_dbus_errors();
 
-	g_dbus_interface_skeleton_export(G_DBUS_INTERFACE_SKELETON(skel), bus, "/com/canonical/URLDispatcher", &error);
+	g_dbus_interface_skeleton_export(G_DBUS_INTERFACE_SKELETON(skel), bus, "/com/lomiri/URLDispatcher", &error);
 	if (error != NULL) {
 		g_error("Unable to export interface skeleton: %s", error->message);
 		g_main_loop_quit(mainloop);
@@ -547,7 +547,7 @@ bus_got (GObject * obj, GAsyncResult * res, gpointer user_data)
 	}
 
 	g_bus_own_name_on_connection(bus,
-		"com.canonical.URLDispatcher",
+		"com.lomiri.URLDispatcher",
 		G_BUS_NAME_OWNER_FLAGS_NONE, /* flags */
 		NULL, /* name acquired */
 		name_lost,
@@ -575,7 +575,7 @@ dispatcher_init (GMainLoop * mainloop, OverlayTracker * intracker)
 
 	g_bus_get(G_BUS_TYPE_SESSION, cancellable, bus_got, mainloop);
 
-	skel = service_iface_com_canonical_urldispatcher_skeleton_new();
+	skel = service_iface_com_lomiri_urldispatcher_skeleton_new();
 	g_signal_connect(skel, "handle-dispatch-url", G_CALLBACK(dispatch_url_cb), NULL);
 	g_signal_connect(skel, "handle-test-url", G_CALLBACK(test_url_cb), NULL);
 

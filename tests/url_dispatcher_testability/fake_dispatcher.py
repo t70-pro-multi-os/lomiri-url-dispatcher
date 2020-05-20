@@ -34,20 +34,20 @@ class FakeURLDispatcherService:
     def start(self):
         """Start the fake URL Dispatcher service."""
         self.dbus_mock_server = dbusmock.DBusTestCase.spawn_server(
-            'com.canonical.URLDispatcher',
-            '/com/canonical/URLDispatcher',
-            'com.canonical.URLDispatcher',
+            'com.lomiri.URLDispatcher',
+            '/com/lomiri/URLDispatcher',
+            'com.lomiri.URLDispatcher',
             system_bus=False,
             stdout=subprocess.PIPE)
         self.mock = self._get_mock_interface()
         self.mock.AddMethod(
-            'com.canonical.URLDispatcher', 'DispatchURL', 'ss', '', '')
+            'com.lomiri.URLDispatcher', 'DispatchURL', 'ss', '', '')
 
     def _get_mock_interface(self):
         return dbus.Interface(
             self.dbus_connection.get_object(
-                'com.canonical.URLDispatcher',
-                '/com/canonical/URLDispatcher'),
+                'com.lomiri.URLDispatcher',
+                '/com/lomiri/URLDispatcher'),
             dbusmock.MOCK_IFACE)
 
     def stop(self):

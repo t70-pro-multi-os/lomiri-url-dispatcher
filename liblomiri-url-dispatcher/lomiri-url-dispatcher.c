@@ -15,19 +15,19 @@
  *
  */
 
-#include "url-dispatcher.h"
+#include "lomiri-url-dispatcher.h"
 #include <gio/gio.h>
 
 typedef struct _dispatch_data_t dispatch_data_t;
 struct _dispatch_data_t {
-	URLDispatchCallback cb;
+	LomiriURLDispatchCallback cb;
 	gpointer user_data;
 	gchar * url;
 	gchar * package;
 };
 
 static void
-url_dispatched (GObject * obj, GAsyncResult * res, gpointer user_data)
+lomiri_url_dispatched (GObject * obj, GAsyncResult * res, gpointer user_data)
 {
 	GError * error = NULL;
 	dispatch_data_t * dispatch_data = (dispatch_data_t *)user_data;
@@ -58,13 +58,13 @@ url_dispatched (GObject * obj, GAsyncResult * res, gpointer user_data)
 }
 
 void
-url_dispatch_send (const gchar * url, URLDispatchCallback cb, gpointer user_data)
+lomiri_url_dispatch_send (const gchar * url, LomiriURLDispatchCallback cb, gpointer user_data)
 {
-	url_dispatch_send_restricted(url, NULL, cb, user_data);
+	lomiri_url_dispatch_send_restricted(url, NULL, cb, user_data);
 }
 
 void
-url_dispatch_send_restricted (const gchar * url, const gchar * package, URLDispatchCallback cb, gpointer user_data)
+lomiri_url_dispatch_send_restricted (const gchar * url, const gchar * package, LomiriURLDispatchCallback cb, gpointer user_data)
 {
 	GError * error = NULL;
 	GDBusConnection * bus = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, &error);
@@ -87,16 +87,16 @@ url_dispatch_send_restricted (const gchar * url, const gchar * package, URLDispa
 	}
 
 	g_dbus_connection_call(bus,
-	                       "com.canonical.URLDispatcher",
-	                       "/com/canonical/URLDispatcher",
-	                       "com.canonical.URLDispatcher",
+	                       "com.lomiri.URLDispatcher",
+	                       "/com/lomiri/URLDispatcher",
+	                       "com.lomiri.URLDispatcher",
 	                       "DispatchURL",
 	                       g_variant_new("(ss)", url, package ? package : ""),
 	                       NULL,
 	                       G_DBUS_CALL_FLAGS_NO_AUTO_START,
 	                       -1, /* timeout */
 	                       NULL, /* cancelable */
-	                       cb != NULL ? url_dispatched : NULL,
+	                       cb != NULL ? lomiri_url_dispatched : NULL,
 	                       dispatch_data);
 
 	if (cb == NULL) {
@@ -109,7 +109,7 @@ url_dispatch_send_restricted (const gchar * url, const gchar * package, URLDispa
 }
 
 gchar **
-url_dispatch_url_appid (const gchar ** urls)
+lomiri_url_dispatch_url_appid (const gchar ** urls)
 {
 	GError * error = NULL;
 	GDBusConnection * bus = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, &error);
@@ -125,9 +125,9 @@ url_dispatch_url_appid (const gchar ** urls)
 
 	GVariant * retval = NULL;
 	retval = g_dbus_connection_call_sync(bus,
-	                                     "com.canonical.URLDispatcher",
-	                                     "/com/canonical/URLDispatcher",
-	                                     "com.canonical.URLDispatcher",
+	                                     "com.lomiri.URLDispatcher",
+	                                     "/com/lomiri/URLDispatcher",
+	                                     "com.lomiri.URLDispatcher",
 	                                     "TestURL",
 	                                     vparam,
 	                                     G_VARIANT_TYPE("(as)"),

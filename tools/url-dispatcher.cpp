@@ -15,7 +15,7 @@
  *
  */
 
-#include "url-dispatcher.h"
+#include "lomiri-url-dispatcher.h"
 
 int main (int argc, char * argv[])
 {
@@ -32,7 +32,7 @@ int main (int argc, char * argv[])
     Data data;
     data.loop = g_main_loop_new(nullptr, FALSE);
 
-    url_dispatch_send(argv[1], [](const gchar* url, gboolean success,
+    lomiri_url_dispatch_send(argv[1], [](const gchar* url, gboolean success,
                                   gpointer user_data) {
                           auto cbdata = static_cast<Data*>(user_data);
                           cbdata->success = success;

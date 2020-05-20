@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <node>
-	<interface name="com.canonical.URLDispatcher">
+	<interface name="com.lomiri.URLDispatcher">
 		<method name="DispatchURL">
 			<arg type="s" name="url" direction="in" />
 			<arg type="s" name="package" direction="in" />
