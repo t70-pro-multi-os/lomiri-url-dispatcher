@@ -45,7 +45,7 @@ set_property(GLOBAL APPEND PROPERTY COVERAGE_TARGETS dispatcher)
 # Pkg Config
 ###########################
 
-set(DISPATCHER_PC "lomiri-url-dispatcher-${API_VERSION}.pc")
+set(DISPATCHER_PC "lomiri-url-dispatcher.pc")
 set(apiversion "${API_VERSION}")
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
@@ -59,7 +59,7 @@ configure_file("lomiri-url-dispatcher.pc.in" "${CMAKE_CURRENT_BINARY_DIR}/${DISP
 
 install(
   FILES ${DISPATCHER_HEADERS}
-  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-url-dispatcher-${API_VERSION}"
+  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-url-dispatcher"
 )
 
 install(
