@@ -21,8 +21,6 @@
 #include "url-db.h"
 #include "create-db-sql.h"
 
-#define DB_SCHEMA_VERSION "1"
-
 sqlite3 *
 url_db_create_database ()
 {

@@ -60,7 +60,7 @@ static void verify_tables(const gchar *cachedir) {
 
 	ASSERT_TRUE(db != nullptr);
 
-	gchar * dbfile = g_build_filename(cachedir, "url-dispatcher", "urls-1.db", nullptr);
+	gchar * dbfile = g_build_filename(cachedir, "lomiri-url-dispatcher", "urls-" DB_SCHEMA_VERSION ".db", nullptr);
 	EXPECT_TRUE(g_file_test(dbfile, G_FILE_TEST_EXISTS));
 	g_free(dbfile);
 

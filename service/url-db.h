@@ -23,6 +23,8 @@
 #include <glib.h>
 #include <sqlite3.h>
 
+#define DB_SCHEMA_VERSION "1"
+
 G_BEGIN_DECLS
 
 sqlite3 *     url_db_create_database                ();
