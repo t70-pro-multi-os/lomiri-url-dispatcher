@@ -29,7 +29,7 @@ MainView {
 					TextField {
 						id: textbox
 						anchors.fill: parent
-						placeholderText: "URL (e.g. 'http://ubuntu.com')"
+						placeholderText: "URL (e.g. 'https://example.com')"
 					}
 				}
 
