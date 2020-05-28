@@ -1,9 +1,9 @@
-lomiri-url-dispatcher (0.1.0-0) UNRELEASED; urgency=medium
+lomiri-url-dispatcher (0.1.0-0) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-url-dispatcher.
     See upstream ChangeLog for recent changes.
 
- -- Mike Gabriel <mike.gabriel@das-netzwerkteam.de>  Mon, 18 May 2020 22:55:25 +0200
+ -- Mike Gabriel <mike.gabriel@das-netzwerkteam.de>  Thu, 28 May 2020 07:57:14 +0200
 
 url-dispatcher (0.2+ubports) bionic; urgency=medium
 
