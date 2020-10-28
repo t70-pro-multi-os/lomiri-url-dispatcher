@@ -269,6 +269,10 @@ TEST_F(DispatcherTest, WebappTest)
 	EXPECT_STREQ("webapp", out_appid);
 	g_free(out_appid);
 
+	EXPECT_TRUE(dispatcher_url_to_appid("http://foo.com/bar", &out_appid, &out_url));
+	EXPECT_STREQ("webapp", out_appid);
+	g_free(out_appid);
+
 	EXPECT_TRUE(dispatcher_url_to_appid("http://m.foo.com", &out_appid, &out_url));
 	EXPECT_STREQ("webapp", out_appid);
 	g_free(out_appid);
