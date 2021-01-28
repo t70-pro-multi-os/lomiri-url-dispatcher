@@ -7,6 +7,10 @@ ifneq ($(DEB_BUILD_GNU_TYPE),$(DEB_HOST_GNU_TYPE))
 export DEB_BUILD_PROFILES := cross
 endif
 
+include /usr/share/dpkg/buildflags.mk
+# see FEATURE AREAS in dpkg-buildflags(1)
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
 %:
 	dh $@
 
@@ -18,3 +22,6 @@ override_dh_missing:
 
 override_dh_apparmor:
 	dh_apparmor --profile-name=lomiri-url-dispatcher-bad-url-helper -p lomiri-url-dispatcher
+
+override_dh_auto_test:
+	dh_auto_test --no-parallel
