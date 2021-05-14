@@ -80,14 +80,11 @@ url_db_create_database ()
 }
 
 gboolean
-url_db_get_file_motification_time (sqlite3 * db, const gchar * filename, GTimeVal * timeval)
+url_db_get_file_motification_time (sqlite3 * db, const gchar * filename, guint64 * time)
 {
 	g_return_val_if_fail(db != NULL, FALSE);
 	g_return_val_if_fail(filename != NULL, FALSE);
-	g_return_val_if_fail(timeval != NULL, FALSE);
-
-	timeval->tv_sec = 0;
-	timeval->tv_usec = 0;
+	g_return_val_if_fail(time != NULL, FALSE);
 
 	sqlite3_stmt * stmt;
 	if (sqlite3_prepare_v2(db,
@@ -104,11 +101,11 @@ url_db_get_file_motification_time (sqlite3 * db, const gchar * filename, GTimeVa
 	gboolean valueset = FALSE;
 	int exec_status = SQLITE_ROW;
 	while ((exec_status = sqlite3_step(stmt)) == SQLITE_ROW) {
-		if (timeval->tv_sec != 0) {
+		if (*time != 0) {
 			g_warning("Seemingly two timestamps for the same file");
 		}
 
-		timeval->tv_sec = sqlite3_column_int(stmt, 0);
+		*time = sqlite3_column_int(stmt, 0);
 		valueset = TRUE;
 	}
 
@@ -123,11 +120,10 @@ url_db_get_file_motification_time (sqlite3 * db, const gchar * filename, GTimeVa
 }
 
 gboolean
-url_db_set_file_motification_time (sqlite3 * db, const gchar * filename, GTimeVal * timeval)
+url_db_set_file_motification_time (sqlite3 * db, const gchar * filename, guint64 time)
 {
 	g_return_val_if_fail(db != NULL, FALSE);
 	g_return_val_if_fail(filename != NULL, FALSE);
-	g_return_val_if_fail(timeval != NULL, FALSE);
 
 	sqlite3_stmt * stmt;
 	if (sqlite3_prepare_v2(db,
@@ -140,7 +136,7 @@ url_db_set_file_motification_time (sqlite3 * db, const gchar * filename, GTimeVa
 	}
 
 	sqlite3_bind_text(stmt, 1, filename, -1, SQLITE_TRANSIENT);
-	sqlite3_bind_int(stmt, 2, timeval->tv_sec);
+	sqlite3_bind_int(stmt, 2, time);
 
 	int exec_status = SQLITE_ROW;
 	while ((exec_status = sqlite3_step(stmt)) == SQLITE_ROW) {}

@@ -110,9 +110,8 @@ class ServiceTest : public ::testing::Test
 
 			sqlite3 * db = url_db_create_database();
 
-			GTimeVal time = {0, 0};
-			time.tv_sec = 5;
-			url_db_set_file_motification_time(db, "/lomiri-dash.url-dispatcher", &time);
+			guint64 time = 5;
+			url_db_set_file_motification_time(db, "/lomiri-dash.url-dispatcher", time);
 			url_db_insert_url(db, "/lomiri-dash.url-dispatcher", "thingish", nullptr);
 			sqlite3_close(db);
 		}

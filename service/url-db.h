@@ -30,10 +30,10 @@ G_BEGIN_DECLS
 sqlite3 *     url_db_create_database                ();
 gboolean      url_db_get_file_motification_time     (sqlite3 *      db,
                                                      const gchar *  filename,
-                                                     GTimeVal *     timeval);
+                                                     guint64 *      time);
 gboolean      url_db_set_file_motification_time     (sqlite3 *      db,
                                                      const gchar *  filename,
-                                                     GTimeVal *     timeval);
+                                                     guint64        time);
 gboolean      url_db_insert_url                     (sqlite3 *      db,
                                                      const gchar *  filename,
                                                      const gchar *  protocol,
