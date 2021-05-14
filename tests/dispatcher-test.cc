@@ -82,8 +82,8 @@ class DispatcherTest : public ::testing::Test
 			dispatcher_shutdown();
 
 			/* Clean up queued events */
-			while (g_main_pending()) {
-				g_main_iteration(TRUE);
+			while (g_main_context_pending(nullptr)) {
+				g_main_context_iteration(nullptr, TRUE);
 			}
 
 			g_main_loop_unref(mainloop);

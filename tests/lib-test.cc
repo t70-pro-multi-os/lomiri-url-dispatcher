@@ -68,8 +68,8 @@ class LibTest : public ::testing::Test
 			unsigned int cleartry = 0;
 			while (bus != nullptr && cleartry < 100) {
 				g_usleep(100000);
-				while (g_main_pending())
-					g_main_iteration(TRUE);
+				while (g_main_context_pending(nullptr))
+					g_main_context_iteration(nullptr, TRUE);
 				cleartry++;
 			}
 			return;
