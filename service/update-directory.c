@@ -108,26 +108,28 @@ check_file_outofdate (const gchar * filename, sqlite3 * db)
 {
 	g_debug("Processing file: %s", filename);
 
-	GTimeVal dbtime = {0};
-	GTimeVal filetime = {0};
+	guint64 dbtime = 0;
+	guint64 filetime = 0;
 
 	GFile * file = g_file_new_for_path(filename);
 	g_return_val_if_fail(file != NULL, FALSE);
 
 	GFileInfo * info = g_file_query_info(file, G_FILE_ATTRIBUTE_TIME_MODIFIED, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-	g_file_info_get_modification_time(info, &filetime);
+	GDateTime * dt = g_file_info_get_modification_date_time(info);
+	filetime = g_date_time_to_unix(dt);
 
+	g_date_time_unref(dt);
 	g_object_unref(info);
 	g_object_unref(file);
 
 	if (url_db_get_file_motification_time(db, filename, &dbtime)) {
-		if (filetime.tv_sec <= dbtime.tv_sec) {
+		if (filetime <= dbtime) {
 			g_debug("\tup-to-date: %s", filename);
 			return FALSE;
 		}
 	}
 
-	if (!url_db_set_file_motification_time(db, filename, &filetime)) {
+	if (!url_db_set_file_motification_time(db, filename, filetime)) {
         g_warning("Error updating SQLite with file '%s'.", filename);
 		return FALSE;
 	}

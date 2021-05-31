@@ -93,15 +93,15 @@ TEST_F(UrlDBTest, TimestampTest) {
 
 	ASSERT_TRUE(db != nullptr);
 
-	GTimeVal timeval = {0, 0};
-	EXPECT_FALSE(url_db_get_file_motification_time(db, "/foo", &timeval));
+	guint64 time = 0;
+	EXPECT_FALSE(url_db_get_file_motification_time(db, "/foo", &time));
 
-	timeval.tv_sec = 12345;
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo", &timeval));
+	time = 12345;
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo", time));
 
-	timeval.tv_sec = 0;
-	EXPECT_TRUE(url_db_get_file_motification_time(db, "/foo", &timeval));
-	EXPECT_EQ(12345, timeval.tv_sec);
+	time = 0;
+	EXPECT_TRUE(url_db_get_file_motification_time(db, "/foo", &time));
+	EXPECT_EQ(12345, time);
 
 	sqlite3_close(db);
 }
@@ -111,9 +111,8 @@ TEST_F(UrlDBTest, UrlTest) {
 
 	ASSERT_TRUE(db != nullptr);
 
-	GTimeVal timeval = {0, 0};
-	timeval.tv_sec = 12345;
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", &timeval));
+	guint64 time = 12345;
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", time));
 
 	/* Insert and find */
 	EXPECT_TRUE(url_db_insert_url(db, "/foo.url-dispatcher", "bar", "foo.com"));
@@ -121,8 +120,8 @@ TEST_F(UrlDBTest, UrlTest) {
 	EXPECT_STREQ("foo", url_db_find_url(db, "bar", "www.foo.com"));
 
 	/* Two to compete */
-	timeval.tv_sec = 67890;
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/bar.url-dispatcher", &timeval));
+	time = 67890;
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/bar.url-dispatcher", time));
 	EXPECT_TRUE(url_db_insert_url(db, "/bar.url-dispatcher", "bar", "more.foo.com"));
 	EXPECT_STREQ("foo", url_db_find_url(db, "bar", "www.foo.com"));
 	EXPECT_STREQ("bar", url_db_find_url(db, "bar", "more.foo.com"));
@@ -136,18 +135,17 @@ TEST_F(UrlDBTest, FileListTest) {
 
 	ASSERT_TRUE(db != nullptr);
 
-	GTimeVal timeval = {0, 0};
-	timeval.tv_sec = 12345;
+	guint64 time = 12345;
 
 	/* One Dir */
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/one.url-dispatcher", &timeval));
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/two.url-dispatcher", &timeval));
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/one.url-dispatcher", time));
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/two.url-dispatcher", time));
 	/* No three! */
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/four.url-dispatcher", &timeval));
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/five.url-dispatcher", &timeval));
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/four.url-dispatcher", time));
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/us/five.url-dispatcher", time));
 
 	/* Another Dir */
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/them/six.url-dispatcher", &timeval));
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/base/directory/for/them/six.url-dispatcher", time));
 
 	GList * files = url_db_files_for_dir(db, "/base/directory/for/us");
 	EXPECT_TRUE(file_list_has(files, "one.url-dispatcher"));
@@ -176,9 +174,8 @@ TEST_F(UrlDBTest, RemoveFile) {
 
 	ASSERT_TRUE(db != nullptr);
 
-	GTimeVal timeval = {0, 0};
-	timeval.tv_sec = 12345;
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", &timeval));
+	guint64 time = 12345;
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", time));
 
 	/* Insert and find */
 	EXPECT_TRUE(url_db_insert_url(db, "/foo.url-dispatcher", "bar", "foo.com"));
@@ -186,7 +183,7 @@ TEST_F(UrlDBTest, RemoveFile) {
 
 	/* Remove and not find */
 	EXPECT_TRUE(url_db_remove_file(db, "/foo.url-dispatcher"));
-	EXPECT_FALSE(url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timeval));
+	EXPECT_FALSE(url_db_get_file_motification_time(db, "/foo.url-dispatcher", &time));
 	EXPECT_STREQ(nullptr, url_db_find_url(db, "bar", "foo.com"));
 
 	sqlite3_close(db);
@@ -197,27 +194,27 @@ TEST_F(UrlDBTest, ReplaceTest) {
 
 	ASSERT_TRUE(db != nullptr);
 
-	GTimeVal timeval = {0, 0};
-	GTimeVal timevaltest = {0, 0};
+	guint64 time = 0;
+	guint64 timetest = 0;
 
-	timeval.tv_sec = 12345;
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", &timeval));
+	time = 12345;
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", time));
 
-	url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timevaltest);
-	EXPECT_EQ(12345, timevaltest.tv_sec);
+	url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timetest);
+	EXPECT_EQ(12345, timetest);
 
 	/* Replace it */
-	timeval.tv_sec = 67890;
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", &timeval));
+	time = 67890;
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", time));
 
-	url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timevaltest);
-	EXPECT_EQ(67890, timevaltest.tv_sec);
+	url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timetest);
+	EXPECT_EQ(67890, timetest);
 
 	/* Replace it again with the same value */
-	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", &timeval));
+	EXPECT_TRUE(url_db_set_file_motification_time(db, "/foo.url-dispatcher", time));
 
-	url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timevaltest);
-	EXPECT_EQ(67890, timevaltest.tv_sec);
+	url_db_get_file_motification_time(db, "/foo.url-dispatcher", &timetest);
+	EXPECT_EQ(67890, timetest);
 
 	sqlite3_close(db);
 }

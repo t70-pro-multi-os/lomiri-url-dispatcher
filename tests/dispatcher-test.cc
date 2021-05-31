@@ -44,26 +44,25 @@ class DispatcherTest : public ::testing::Test
 			g_setenv("URL_DISPATCHER_CACHE_DIR", cachedir, TRUE);
 
 			sqlite3 * db = url_db_create_database();
-			GTimeVal timestamp;
-			timestamp.tv_sec = 12345;
-			timestamp.tv_usec = 0;
+			guint64 timestamp;
+			timestamp = 12345;
 
-			url_db_set_file_motification_time(db, "/testdir/com.ubuntu.calendar_calendar_9.8.2343.url-dispatcher", &timestamp);
+			url_db_set_file_motification_time(db, "/testdir/com.ubuntu.calendar_calendar_9.8.2343.url-dispatcher", timestamp);
 			url_db_insert_url(db, "/testdir/com.ubuntu.calendar_calendar_9.8.2343.url-dispatcher", "calendar", nullptr);
 
-			url_db_set_file_motification_time(db, "/testdir/com.ubuntu.dialer_dialer_1234.url-dispatcher", &timestamp);
+			url_db_set_file_motification_time(db, "/testdir/com.ubuntu.dialer_dialer_1234.url-dispatcher", timestamp);
 			url_db_insert_url(db, "/testdir/com.ubuntu.dialer_dialer_1234.url-dispatcher", "tel", NULL);
 
-			url_db_set_file_motification_time(db, "/testdir/magnet-test.url-dispatcher", &timestamp);
+			url_db_set_file_motification_time(db, "/testdir/magnet-test.url-dispatcher", timestamp);
 			url_db_insert_url(db, "/testdir/magnet-test.url-dispatcher", "magnet", NULL);
 
-			url_db_set_file_motification_time(db, "/testdir/browser.url-dispatcher", &timestamp);
+			url_db_set_file_motification_time(db, "/testdir/browser.url-dispatcher", timestamp);
 			url_db_insert_url(db, "/testdir/browser.url-dispatcher", "http", NULL);
 
-			url_db_set_file_motification_time(db, "/testdir/webapp.url-dispatcher", &timestamp);
+			url_db_set_file_motification_time(db, "/testdir/webapp.url-dispatcher", timestamp);
 			url_db_insert_url(db, "/testdir/webapp.url-dispatcher", "http", "foo.com");
 
-			url_db_set_file_motification_time(db, "/testdir/intenter.url-dispatcher", &timestamp);
+			url_db_set_file_motification_time(db, "/testdir/intenter.url-dispatcher", timestamp);
 			url_db_insert_url(db, "/testdir/intenter.url-dispatcher", "intent", "my.android.package");
 
 			sqlite3_close(db);
@@ -83,8 +82,8 @@ class DispatcherTest : public ::testing::Test
 			dispatcher_shutdown();
 
 			/* Clean up queued events */
-			while (g_main_pending()) {
-				g_main_iteration(TRUE);
+			while (g_main_context_pending(nullptr)) {
+				g_main_context_iteration(nullptr, TRUE);
 			}
 
 			g_main_loop_unref(mainloop);
