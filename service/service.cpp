@@ -15,9 +15,7 @@
  *
  */
 
-extern "C" {
 #include "dispatcher.h"
-}
 
 #include <glib.h>
 #include <glib-unix.h>

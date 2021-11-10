@@ -17,9 +17,7 @@
  *   Ted Gould <ted.gould@canonical.com>
  */
 
-extern "C" {
 #include "overlay-tracker.h"
-}
 
 #include "overlay-tracker-iface.h"
 #include "overlay-tracker-mir.h"
