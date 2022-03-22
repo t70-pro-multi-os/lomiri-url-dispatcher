@@ -26,6 +26,7 @@ Build-Depends: cmake,
                python3-nose,
                python3-testtools,
                sqlite3,
+               systemd,
 Standards-Version: 4.5.1
 Rules-Requires-Root: no
 Homepage: https://gitlab.com/ubports/core/lomiri-url-dispatcher

@@ -1,0 +1,7 @@
+[Unit]
+Description=Lomiri URL dispatcher
+
+[Service]
+Type=dbus
+BusName=com.lomiri.URLDispatcher
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/lomiri-url-dispatcher/lomiri-url-dispatcher
