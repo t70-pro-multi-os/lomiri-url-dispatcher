@@ -35,9 +35,33 @@ lomiri-url-dispatcher.service.in
 ${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher.service
 )
 
+configure_file(
+lomiri-url-dispatcher-update-system-dir.path.in
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-system-dir.path
+)
+
+configure_file(
+lomiri-url-dispatcher-update-system-dir.service.in
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-system-dir.service
+)
+
+configure_file(
+lomiri-url-dispatcher-update-user-dir.path.in
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-user-dir.path
+)
+
+configure_file(
+lomiri-url-dispatcher-update-user-dir.service.in
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-user-dir.service
+)
+
 install(
 FILES
 ${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher.service
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-system-dir.path
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-system-dir.service
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-user-dir.path
+${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-user-dir.service
 DESTINATION ${SYSTEMD_USER_UNIT_DIR}
 )
 
