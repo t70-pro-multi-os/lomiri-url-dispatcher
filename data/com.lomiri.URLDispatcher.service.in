@@ -2,3 +2,4 @@
 Name=com.lomiri.URLDispatcher
 Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/lomiri-url-dispatcher/lomiri-url-dispatcher
 SystemdService=lomiri-url-dispatcher.service
+AssumedAppArmorLabel=unconfined
