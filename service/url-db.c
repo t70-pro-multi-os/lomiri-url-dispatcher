@@ -56,6 +56,7 @@ url_db_create_database ()
 		}
 		return NULL;
 	}
+	sqlite3_busy_timeout(db, 3000);
 
 	g_free(dbfilename);
 
