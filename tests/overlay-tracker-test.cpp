@@ -31,6 +31,7 @@ class OverlayTrackerTest : public ::testing::Test
 	protected:
 		virtual void SetUp() {
 			g_setenv("URL_DISPATCHER_DISABLE_RECOVERABLE_ERROR", "1", TRUE);
+			g_setenv("LD_PRELOAD", MIR_MOCK_PATH, TRUE);
 
 			return;
 		}

@@ -109,6 +109,12 @@ mir_connect_sync (char const * server, char const * appname)
 	}
 }
 
+bool
+mir_connection_is_valid (MirConnection * con)
+{
+	return true;
+}
+
 void
 mir_connection_release (MirConnection * con)
 {
