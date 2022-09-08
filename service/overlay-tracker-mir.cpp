@@ -47,7 +47,7 @@ OverlayTrackerMir::OverlayTrackerMir ()
 				mir_connection_release(connection);
 		});
 
-	if (!mir) {
+	if (!mir || !mir_connection_is_valid(mir.get())) {
 		throw std::runtime_error("Unable to connect to Mir");
 	}
 }

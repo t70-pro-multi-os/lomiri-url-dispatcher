@@ -32,10 +32,15 @@ int main (int argc, char * argv[])
         }, mainloop);
 
     auto tracker = overlay_tracker_new();
+    if (!tracker) {
+        g_printerr("failed to set up overlay tracker\n");
+        return 1;
+    }
 
     /* Initialize Dispatcher */
     if (!dispatcher_init(mainloop, tracker)) {
-        return -1;
+        g_printerr("failed to initialize dispatcher\n");
+        return 1;
     }
 
     /* Run Main */
