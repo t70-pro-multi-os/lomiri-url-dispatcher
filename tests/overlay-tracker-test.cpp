@@ -151,7 +151,7 @@ TEST_F(OverlayTrackerTest, MirSignalStop) {
 	mirStop("url-overlay", "app-id", [](OverlayTrackerMir * tracker) {
 		return tracker->addOverlay("app-id", 5, "http://no-name-yet.com");
 	});
-	mirStop("bad-url", "url-dispatcher-bad-url-helper", [](OverlayTrackerMir * tracker) {
+	mirStop("bad-url", "lomiri-url-dispatcher-bad-url-helper", [](OverlayTrackerMir * tracker) {
 		return tracker->badUrl(5, "http://no-name-yet.com");
 	});
 }

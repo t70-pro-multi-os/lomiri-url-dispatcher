@@ -22,7 +22,7 @@
 
 static const char * OVERLAY_HELPER_TYPE = "url-overlay";
 static const char * BAD_URL_HELPER_TYPE = "bad-url";
-static const char * BAD_URL_APP_ID = "url-dispatcher-bad-url-helper";
+static const char * BAD_URL_APP_ID = "lomiri-url-dispatcher-bad-url-helper";
 
 OverlayTrackerMir::OverlayTrackerMir () 
 	: thread([this] {
