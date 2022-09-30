@@ -17,6 +17,8 @@
  *   Ted Gould <ted.gould@canonical.com>
  */
 
+#include <array>
+
 #include "overlay-tracker-mir.h"
 #include <lomiri-app-launch.h>
 
