@@ -1,0 +1,4 @@
+Pattern: ${home}/.cache/lomiri-url-dispatcher/urls/${id}.url-dispatcher
+Exec: @pkglibexecdir@/lomiri-update-directory $HOME/.cache/lomiri-url-dispatcher/urls/
+User-Level: yes
+Hook-Name: urls

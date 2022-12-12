@@ -3,6 +3,7 @@
 # Set stuff
 ###########################
 
+set(pkglibexecdir "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-url-dispatcher")
 set(datadir "${CMAKE_INSTALL_FULL_DATADIR}")
 
 ###########################
@@ -63,6 +64,15 @@ ${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-system-dir.service
 ${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-user-dir.path
 ${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-update-user-dir.service
 DESTINATION ${SYSTEMD_USER_UNIT_DIR}
+)
+
+###########################
+# Click Hook
+###########################
+
+configure_file("lomiri-url-dispatcher.hook.in"
+	"${CMAKE_SOURCE_DIR}/debian/lomiri-url-dispatcher.hook"
+	@ONLY
 )
 
 ###########################
