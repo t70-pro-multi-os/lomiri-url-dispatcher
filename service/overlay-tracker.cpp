@@ -20,24 +20,32 @@
 #include "overlay-tracker.h"
 
 #include "overlay-tracker-iface.h"
+
+#ifdef USE_MIRCLIENT
 #include "overlay-tracker-mir.h"
+#endif
 
 OverlayTracker *
 overlay_tracker_new () {
+#ifdef USE_MIRCLIENT
 	try {
 		OverlayTrackerMir * cpptracker = new OverlayTrackerMir();
 		return reinterpret_cast<OverlayTracker *>(cpptracker);
 	} catch (...) {
 		return nullptr;
 	}
+#else
+	return nullptr;
+#endif
 }
 
 void
 overlay_tracker_delete (OverlayTracker * tracker) {
 	g_return_if_fail(tracker != nullptr);
-
+#ifdef USE_MIRCLIENT
 	auto cpptracker = reinterpret_cast<OverlayTrackerMir *>(tracker);
 	delete cpptracker;
+#endif
 	return;
 }
 
@@ -48,7 +56,11 @@ overlay_tracker_add (OverlayTracker * tracker, const char * appid, unsigned long
 	g_return_val_if_fail(pid != 0, FALSE);
 	g_return_val_if_fail(url != nullptr, FALSE);
 
+#ifdef USE_MIRCLIENT
 	return reinterpret_cast<OverlayTrackerIface *>(tracker)->addOverlay(appid, pid, url) ? TRUE : FALSE;
+#else
+	return FALSE;
+#endif
 }
 
 gboolean
@@ -57,5 +69,9 @@ overlay_tracker_badurl (OverlayTracker * tracker, unsigned long pid, const gchar
 	g_return_val_if_fail(pid != 0, FALSE);
 	g_return_val_if_fail(url != nullptr, FALSE);
 
+#ifdef USE_MIRCLIENT
 	return reinterpret_cast<OverlayTrackerIface *>(tracker)->badUrl(pid, url) ? TRUE : FALSE;
+#else
+	return FALSE;
+#endif
 }

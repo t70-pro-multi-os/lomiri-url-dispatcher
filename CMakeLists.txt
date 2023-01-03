@@ -11,6 +11,7 @@ endif()
 
 enable_testing ()
 option (enable_lcov "Generate Coverage Reports" ON)
+option (enable_mirclient "Enable overlay using mirclient" ON)
 
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake" "${CMAKE_MODULE_PATH}")
 

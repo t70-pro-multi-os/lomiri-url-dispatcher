@@ -32,10 +32,12 @@ int main (int argc, char * argv[])
         }, mainloop);
 
     auto tracker = overlay_tracker_new();
+#ifdef USE_MIRCLIENT
     if (!tracker) {
         g_printerr("failed to set up overlay tracker\n");
         return 1;
     }
+#endif
 
     /* Initialize Dispatcher */
     if (!dispatcher_init(mainloop, tracker)) {
