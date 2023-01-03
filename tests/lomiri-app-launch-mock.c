@@ -97,10 +97,13 @@ lomiri_app_launch_observer_delete_helper_stop (LomiriAppLaunchHelperObserver fun
 }
 
 gchar * lomiri_app_launch_mock_last_start_session_helper = NULL;
+#ifdef LAL_USE_MIRCLIENT
 MirPromptSession * lomiri_app_launch_mock_last_start_session_session = NULL;
+#endif
 gchar * lomiri_app_launch_mock_last_start_session_appid = NULL;
 gchar ** lomiri_app_launch_mock_last_start_session_uris = NULL;
 
+#ifdef LAL_USE_MIRCLIENT
 gchar *
 lomiri_app_launch_start_session_helper (const gchar * type, MirPromptSession * session, const gchar * appid, const gchar * const * uris)
 {
@@ -115,6 +118,7 @@ lomiri_app_launch_start_session_helper (const gchar * type, MirPromptSession * s
 
 	return g_strdup("instance");
 }
+#endif
 
 gchar * lomiri_app_launch_mock_last_stop_helper = NULL;
 gchar * lomiri_app_launch_mock_last_stop_appid = NULL;
