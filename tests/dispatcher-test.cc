@@ -313,6 +313,7 @@ DbusTestDbusMock * setupPidMock()
     return mock;
 }
 
+#ifdef USE_MIRCLIENT
 TEST_F(DispatcherTest, OverlayTest)
 {
 	EXPECT_TRUE(dispatcher_is_overlay("com.test.good_application_1.2.3"));
@@ -340,3 +341,4 @@ TEST_F(DispatcherTest, OverlayTest)
 
 	return;
 }
+#endif
