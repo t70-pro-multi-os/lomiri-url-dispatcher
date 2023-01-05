@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-03 17:18-0500\n"
-"PO-Revision-Date: 2023-01-04 08:06+0000\n"
+"PO-Revision-Date: 2023-01-05 10:57+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-url-dispatcher/nb_NO/>\n"
@@ -21,11 +21,12 @@ msgstr ""
 
 #: ../data/bad-url.qml:30
 msgid "Unrecognized Address"
-msgstr ""
+msgstr "Ugjenkjent adresse"
 
 #: ../data/bad-url.qml:31
+#, fuzzy
 msgid "Ubuntu can't open addresses of type “%1”."
-msgstr ""
+msgstr "Ubuntu kan ikke åpne adresser av typen «%1»."
 
 #: ../data/bad-url.qml:34
 msgid "OK"
