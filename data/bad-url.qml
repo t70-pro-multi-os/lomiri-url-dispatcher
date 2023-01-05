@@ -29,7 +29,7 @@ MainView {
 
 		Dialog {
 			title: i18n.tr("Unrecognized Address")
-			text: i18n.tr("Ubuntu can't open addresses of type “%1”.").arg(Qt.application.arguments[2].split(':')[0])
+			text: i18n.tr("Cannot open “%1” addresses.").arg(Qt.application.arguments[2].split(':')[0])
 
 			Button {
 				text: i18n.tr("OK")
