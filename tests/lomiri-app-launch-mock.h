@@ -32,7 +32,9 @@ extern LomiriAppLaunchHelperObserver lomiri_app_launch_mock_observer_helper_stop
 extern gchar * lomiri_app_launch_mock_observer_helper_stop_type;
 extern void * lomiri_app_launch_mock_observer_helper_stop_user_data;
 extern gchar * lomiri_app_launch_mock_last_start_session_helper;
+#ifdef LAL_ENABLE_MIRCLIENT
 extern MirPromptSession * lomiri_app_launch_mock_last_start_session_session;
+#endif
 extern gchar * lomiri_app_launch_mock_last_start_session_appid;
 extern gchar ** lomiri_app_launch_mock_last_start_session_uris;
 extern gchar * lomiri_app_launch_mock_last_stop_helper;
