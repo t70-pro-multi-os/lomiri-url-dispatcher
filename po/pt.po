@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-03 17:18-0500\n"
-"PO-Revision-Date: 2023-01-14 17:50+0000\n"
+"PO-Revision-Date: 2023-01-17 11:48+0000\n"
 "Last-Translator: Ivo Xavier <ivofernandes12@gmail.com>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-url-dispatcher/pt/>\n"
@@ -25,7 +25,7 @@ msgstr "Endereço não reconhecido"
 
 #: ../data/bad-url.qml:31
 msgid "Ubuntu can't open addresses of type “%1”."
-msgstr ""
+msgstr "O Lomiri não pode abrir endereços do tipo “%1”."
 
 #: ../data/bad-url.qml:34
 msgid "OK"
