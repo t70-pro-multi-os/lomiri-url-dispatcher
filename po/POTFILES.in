@@ -1,0 +1,17 @@
+data/bad-url.qml
+gui/lomiri-url-dispatcher-gui.qml
+liblomiri-url-dispatcher/lomiri-url-dispatcher.c
+liblomiri-url-dispatcher/lomiri-url-dispatcher.h
+service/bad-url/exec-tool.cpp
+service/create-db-sql.h
+service/dispatcher.h
+service/glib-thread.cpp
+service/glib-thread.h
+service/overlay-tracker.cpp
+service/overlay-tracker.h
+service/overlay-tracker-iface.h
+service/overlay-tracker-mir.cpp
+service/overlay-tracker-mir.h
+service/service.cpp
+service/url-db.h
+tools/url-dispatcher.cpp

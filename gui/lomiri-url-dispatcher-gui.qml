@@ -7,7 +7,7 @@ MainView {
 
 	Page {
 		header: PageHeader {
-			title: "URL Dispatcher GUI"
+			title: i18n.tr("URL Dispatcher GUI")
 			flickable: flickme
 		}
 
@@ -29,7 +29,7 @@ MainView {
 					TextField {
 						id: textbox
 						anchors.fill: parent
-						placeholderText: "URL (e.g. 'https://example.com')"
+						placeholderText: i18n.tr("URL (e.g. 'https://example.com')")
 					}
 				}
 
@@ -43,7 +43,7 @@ MainView {
 
 					Button {
 						anchors.fill: parent
-						text: "Send URL"
+						text: i18n.tr("Send URL")
 						onClicked: {
 							console.log("Sending URL: " + textbox.text)
 							Qt.openUrlExternally(textbox.text)
@@ -54,6 +54,5 @@ MainView {
 		}
 
 	}
-
 
 }
