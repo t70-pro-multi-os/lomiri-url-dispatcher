@@ -8,24 +8,24 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2023-01-06 18:49+0000\n"
+"PO-Revision-Date: 2023-02-05 00:33+0000\n"
 "Last-Translator: Mike Gabriel <mike.gabriel@das-netzwerkteam.de>\n"
-"Language-Team: German <https://hosted.weblate.org/projects/lomiri/lomiri-url-"
-"dispatcher/de/>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-url-dispatcher/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 4.16-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
-msgstr ""
+msgstr "Lomiri URL-Zuweiser GUI"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri;URL;zuweisen;anfordern;öffnen;Anwendung;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
@@ -34,20 +34,20 @@ msgstr "Nicht erkannte Adresse"
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "Kann Adresse \"%1\" nicht öffnen."
 
 #: data/bad-url.qml:35
 msgid "OK"
-msgstr ""
+msgstr "Ok"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
-msgstr ""
+msgstr "URL-Zuweiser GUI"
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URL (z.B. 'https://beispiel.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "Sende URL"
