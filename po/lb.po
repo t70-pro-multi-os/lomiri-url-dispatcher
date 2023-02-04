@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-03-03 17:18-0500\n"
+"POT-Creation-Date: 2023-02-04 17:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,14 +16,35 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../data/bad-url.qml:30
+#: gui/lomiri-url-dispatcher-gui.desktop.in:3
+msgid "Lomiri URL Dispatcher GUI"
+msgstr ""
+
+#: gui/lomiri-url-dispatcher-gui.desktop.in:7
+msgid "Lomiri;URL;dispatcher;request;open;application;"
+msgstr ""
+
+#: data/bad-url.qml:31
 msgid "Unrecognized Address"
 msgstr ""
 
-#: ../data/bad-url.qml:31
-msgid "Ubuntu can't open addresses of type “%1”."
+#: data/bad-url.qml:32
+#, qt-format
+msgid "Cannot open “%1” addresses."
 msgstr ""
 
-#: ../data/bad-url.qml:34
+#: data/bad-url.qml:35
 msgid "OK"
+msgstr ""
+
+#: gui/lomiri-url-dispatcher-gui.qml:10
+msgid "URL Dispatcher GUI"
+msgstr ""
+
+#: gui/lomiri-url-dispatcher-gui.qml:32
+msgid "URL (e.g. 'https://example.com')"
+msgstr ""
+
+#: gui/lomiri-url-dispatcher-gui.qml:46
+msgid "Send URL"
 msgstr ""
