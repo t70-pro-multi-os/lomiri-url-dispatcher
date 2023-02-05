@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2023-01-25 21:48+0000\n"
+"PO-Revision-Date: 2023-02-06 03:01+0000\n"
 "Last-Translator: gnu-ewm <gnu.ewm@protonmail.com>\n"
-"Language-Team: Polish <https://hosted.weblate.org/projects/lomiri/lomiri-url-"
-"dispatcher/pl/>\n"
+"Language-Team: Polish <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-url-dispatcher/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri;URL;dispatcher;zapytanie;otwórz;aplikacja;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
@@ -35,7 +35,7 @@ msgstr "Nierozpoznany adres"
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "Nie można otworzyć adresów \"%1\"."
 
 #: data/bad-url.qml:35
 msgid "OK"
@@ -47,11 +47,11 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "Adres URL (np. „https://example.com”)"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "Wyślij adres URL"
 
 #~ msgid "Ubuntu can't open addresses of type “%1”."
 #~ msgstr "Ubuntu nie może otworzyć adresów typu \"%1\"."
