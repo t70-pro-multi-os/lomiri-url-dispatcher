@@ -1,3 +1,10 @@
+lomiri-url-dispatcher (0.1.2) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-url-dispatcher. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Sun, 05 Feb 2023 01:37:53 +0100
+
 lomiri-url-dispatcher (0.1.1) unstable; urgency=medium
 
 

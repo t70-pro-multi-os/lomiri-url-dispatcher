@@ -1,3 +1,12 @@
+Overview of changes in lomiri-url-dispatcher 0.1.2
+
+  - Support lomiri-app-launch's no-mirclient-build.
+  - Require lomiri-app-launch >= 0.1.3.
+  - CMake: Bump mininum version requirement to 3.5.
+  - Modernize i18n.
+  - Localization files (gettext) added.
+  - Translation updates.
+
 Overview of changes in lomiri-url-dispatcher 0.1.1
 
   - service/bad-url/exec-tool.cpp: Fix missing include of <stdexcept> (for std::runtime_error()).

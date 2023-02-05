@@ -1,6 +1,248 @@
+2023-02-05 Mike Gabriel
+
+        * Release 0.1.2 (HEAD -> main, tag: 0.1.2)
+
+2023-02-04 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (26b1194)
+
+2023-02-04 Mike Gabriel
+
+        * Translated using Weblate (German) (0b3dceb)
+
+2023-02-04 Hosted Weblate
+
+        * Update translation files (f7ceca3)
+
+2023-02-04 Mike Gabriel
+
+        * po/lomiri-url-dispatcher.pot -m po/lomiri-url-dispatcher.pot:
+          No-change update of translation template. (c93689e)
+
+2023-01-31 Guido Berhoerster
+
+        * Merge branch 'personal/sunweaver/modernize-i18n' into 'main'
+          (430964d)
+
+2023-01-31 Mike Gabriel
+
+        * README.md: Add references to hosted Weblate about contributing
+          i18n. (3c5429d)
+        * README -> README.md (convert to markdown). (ab70131)
+
+2023-01-30 Mike Gabriel
+
+        * lomiri-url-dispatcher: Modernize i18n. (7cfc392)
+        * CMake: Bump mininum version requirement to 3.5 (a2e47af)
+        * .gitignore: Don't ignore files in po/. (f7bca69)
+
+2023-01-24 gnu-ewm
+
+        * Translated using Weblate (Polish) (0b7789e)
+
+2023-01-16 Ivo Xavier
+
+        * Translated using Weblate (Portuguese) (086da1c)
+
+2023-01-14 Dan
+
+        * Translated using Weblate (Ukrainian) (93cb64c)
+
+2023-01-14 Sergii Horichenko
+
+        * Translated using Weblate (Ukrainian) (1b62418)
+
+2023-01-13 Timothy G
+
+        * Translated using Weblate (French) (1e66c1c)
+
+2023-01-13 Ivo Xavier
+
+        * Translated using Weblate (Portuguese) (0f27110)
+
+2023-01-12 Sergii Horichenko
+
+        * Translated using Weblate (Russian) (34b54bc)
+
+2023-01-09 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/lalver' into 'main' (5c5af3f)
+
+2023-01-09 Marius Gripsgard
+
+        * Require lal version 0.1.3 (456b798)
+
+2023-01-09 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/lal' into 'main' (ab6b3ac)
+
 2023-01-03 Marius Gripsgard
 
-        * Release 0.1.1 (HEAD -> main, tag: 0.1.1)
+        * Support lal no mirclient build (cb2be28)
+
+2023-01-05 Muhammad
+
+        * Translated using Weblate (Urdu) (5187481)
+
+2023-01-05 Mike Gabriel
+
+        * Translated using Weblate (German) (d46ffb8)
+
+2023-01-06 Guido Berhoerster
+
+        * Merge branch 'personal/sunweaver/ftbfs-fix-add-common-pkg' into
+          'main' (e2afef7)
+
+2023-01-05 Mike Gabriel
+
+        * debian/: Introduce common:pkg containing locale files. (5014b75)
+        * po/: Rename Chinese translation files to <country>_<region>.po
+          pattern. (cd9087c)
+        * Revert "Deleted translation using Weblate (Chinese (Traditional,
+          Hong Kong))" (d94042e)
+        * Revert "Added translation using Weblate (Chinese (Traditional, Hong
+          Kong))" (9d15298)
+
+2023-01-05 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (d7441ea)
+
+2023-01-05 Mike Gabriel
+
+        * Merge branch 'kingu-main-patch-12571' into 'main' (e146103)
+
+2023-01-05 Allan Nordhøy
+
+        * Spelling: Cannot open “%1” addresses. (acc43c9)
+
+2023-01-04 Weblate
+
+        * Added translation using Weblate (Chinese (Traditional, Hong Kong))
+          (f000925)
+
+2023-01-04 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (e992b07)
+
+2023-01-04 Mike Gabriel
+
+        * Deleted translation using Weblate (Chinese (Traditional, Hong
+          Kong)) (752b6d2)
+
+2023-01-04 Weblate
+
+        * Added translation using Weblate (Pampanga) (626d623)
+        * Added translation using Weblate (Chinese (Min Nan)) (6065b7d)
+        * Added translation using Weblate (Norwegian Bokmål) (da9dc48)
+        * Added translation using Weblate (Kurdish (Southern)) (fb6aca7)
+        * Added translation using Weblate (French (Switzerland)) (fbabde0)
+        * Added translation using Weblate (Kurdish (Northern)) (d62256d)
+        * Added translation using Weblate (Shan) (be5e50f)
+        * Added translation using Weblate (Bemba) (b891c00)
+        * Added translation using Weblate (Oromo) (1ddc774)
+        * Added translation using Weblate (Afar) (9dc5d80)
+        * Added translation using Weblate (Dhivehi) (a922107)
+        * Added translation using Weblate (Bengali (Bangladesh)) (94e2afe)
+        * Added translation using Weblate (Kabyle) (b48626d)
+        * Added translation using Weblate (Nyanja) (9024ca8)
+        * Added translation using Weblate (French (Canada)) (3b0ed8d)
+        * Added translation using Weblate (Chinese (Simplified)) (846d885)
+        * Added translation using Weblate (Chinese (Traditional)) (1802736)
+        * Added translation using Weblate (English (Canada)) (51299d3)
+        * Added translation using Weblate (English (Australia)) (d785181)
+        * Added translation using Weblate (Sindhi) (6fb3091)
+        * Added translation using Weblate (Burmese) (c69199d)
+        * Added translation using Weblate (Lojban) (c864d7c)
+        * Added translation using Weblate (Sardinian) (2568901)
+        * Added translation using Weblate (English (United States)) (2ac2736)
+        * Added translation using Weblate (Slovenian) (882daa0)
+        * Added translation using Weblate (Sinhala) (798bf1a)
+        * Added translation using Weblate (Slovak) (b2ba7ea)
+        * Added translation using Weblate (Khmer (Central)) (84fea54)
+        * Added translation using Weblate (Korean) (18deb5b)
+        * Added translation using Weblate (Albanian) (6770c9c)
+        * Added translation using Weblate (Serbian) (b57fc2d)
+        * Added translation using Weblate (Georgian) (cd0cb7e)
+        * Added translation using Weblate (Finnish) (dc9b5cb)
+        * Added translation using Weblate (Persian) (be1252b)
+        * Added translation using Weblate (Swedish) (984202f)
+        * Added translation using Weblate (French) (60d18f7)
+        * Added translation using Weblate (Spanish) (e6c4310)
+        * Added translation using Weblate (Dutch) (e22c62c)
+        * Added translation using Weblate (Indonesian) (6143843)
+        * Added translation using Weblate (Azerbaijani) (dc62c48)
+        * Added translation using Weblate (Arabic) (640b09f)
+        * Added translation using Weblate (Italian) (884026e)
+        * Added translation using Weblate (Amharic) (a7a9569)
+        * Added translation using Weblate (Uyghur) (7d4e415)
+        * Added translation using Weblate (Malay) (2ac9814)
+        * Added translation using Weblate (Polish) (eda4030)
+        * Added translation using Weblate (Macedonian) (d068d54)
+        * Added translation using Weblate (Maori) (8ffe04e)
+        * Added translation using Weblate (Malayalam) (49ba734)
+        * Added translation using Weblate (Friulian) (23d713f)
+        * Added translation using Weblate (Malagasy) (9a72ef5)
+        * Added translation using Weblate (Hebrew) (bee3c65)
+        * Added translation using Weblate (Hindi) (dd7c964)
+        * Added translation using Weblate (Hungarian) (cad3a53)
+        * Added translation using Weblate (Croatian) (a0f9770)
+        * Added translation using Weblate (Armenian) (6b1d7d3)
+        * Added translation using Weblate (English (United Kingdom))
+          (4fdc60d)
+        * Added translation using Weblate (Icelandic) (3b0ebd1)
+        * Added translation using Weblate (Punjabi) (025dfbe)
+        * Added translation using Weblate (Portuguese) (b966561)
+        * Added translation using Weblate (Pashto) (c4549ad)
+        * Added translation using Weblate (Czech) (bde0812)
+        * Added translation using Weblate (Welsh) (1ad90b1)
+        * Added translation using Weblate (Catalan) (9195343)
+        * Added translation using Weblate (Japanese) (b523180)
+        * Added translation using Weblate (Bosnian) (8459a53)
+        * Added translation using Weblate (Breton) (095b7d5)
+        * Added translation using Weblate (Asturian) (5639a72)
+        * Added translation using Weblate (Ukrainian) (5ebb732)
+        * Added translation using Weblate (Bulgarian) (53dc7be)
+        * Added translation using Weblate (Belarusian) (843bf69)
+        * Added translation using Weblate (Romanian) (a779978)
+        * Added translation using Weblate (Russian) (5d2e13b)
+        * Added translation using Weblate (Basque) (f966cde)
+        * Added translation using Weblate (Esperanto) (ebbf866)
+        * Added translation using Weblate (Greek) (af61fbd)
+        * Added translation using Weblate (Danish) (3e0a0d4)
+        * Added translation using Weblate (Portuguese (Brazil)) (b94a320)
+        * Added translation using Weblate (Chinese (Traditional, Hong Kong))
+          (3c0f38f)
+        * Added translation using Weblate (Tamil) (1c0f3ce)
+        * Added translation using Weblate (Telugu) (29ce971)
+        * Added translation using Weblate (Tajik) (dde4abb)
+        * Added translation using Weblate (Thai) (3621ead)
+        * Added translation using Weblate (Turkmen) (eb237eb)
+        * Added translation using Weblate (Lithuanian) (52dfa4b)
+        * Added translation using Weblate (Latvian) (bf94fc9)
+        * Added translation using Weblate (Turkish) (45fa0f1)
+        * Added translation using Weblate (Lao) (07f79f9)
+        * Added translation using Weblate (Lingala) (c542a9a)
+        * Added translation using Weblate (Luxembourgish) (081a809)
+        * Added translation using Weblate (Galician) (f3c152a)
+        * Added translation using Weblate (Gaelic) (4b63ab7)
+        * Added translation using Weblate (Valencian) (b5e7060)
+        * Added translation using Weblate (Gujarati) (6c5fec6)
+
+2023-01-03 Weblate
+
+        * Added translation using Weblate (Urdu) (20d06b5)
+        * Added translation using Weblate (Tetum) (c9ff509)
+        * Added translation using Weblate (Ido) (0905012)
+        * Added translation using Weblate (Scots) (5c760ae)
+        * Added translation using Weblate (Franco-Provençal) (001e706)
+
+2023-01-03 Mike Gabriel
+
+        * Added translation using Weblate (German) (5f97098)
+
+2023-01-03 Marius Gripsgard
+
+        * Release 0.1.1 (699e549) (tag: 0.1.1)
 
 2023-01-03 Mike Gabriel
 
