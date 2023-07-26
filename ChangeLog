@@ -1,6 +1,95 @@
+2023-07-26 Marius Gripsgard
+
+        * Release 0.1.3 (HEAD -> main, tag: 0.1.3)
+
+2023-06-30 Rudra Harsh V.Singh
+
+        * Translated using Weblate (Sanskrit) (59701fd)
+
+2023-07-07 NPL
+
+        * Translated using Weblate (Japanese) (afa250f)
+
+2023-06-30 Weblate
+
+        * Added translation using Weblate (Sanskrit) (9c203c6)
+
+2023-06-27 Rudra Harsh V.Singh
+
+        * Translated using Weblate (English (Canada)) (0352d8b)
+
+2023-06-26 Rudra Harsh V.Singh
+
+        * Translated using Weblate (Hindi) (0f67e5e)
+
+2023-06-28 J. Lavoie
+
+        * Translated using Weblate (German) (a455047)
+
+2023-04-11 Temuri Doghonadze
+
+        * Translated using Weblate (Georgian) (23c4235)
+
+2023-04-04 gallegonovato
+
+        * Translated using Weblate (Spanish) (6be0adf)
+
+2023-03-31 Sylke Vicious
+
+        * Translated using Weblate (Italian) (74766ae)
+
+2023-03-31 Jozef Mlich
+
+        * Translated using Weblate (Czech) (ceec117)
+
+2023-03-27 Jozef Mlich
+
+        * Translated using Weblate (Czech) (2b6328c)
+
+2023-03-01 Allan Nordhøy
+
+        * Translated using Weblate (Norwegian Bokmål) (6164af4)
+
+2023-02-26 Luna Jernberg
+
+        * Translated using Weblate (Swedish) (1315e28)
+
+2023-02-21 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (9291c42)
+
+2023-02-18 Sergii Horichenko
+
+        * Translated using Weblate (Russian) (befe723)
+
+2023-02-16 phlostically
+
+        * Translated using Weblate (Esperanto) (9fd65c1)
+
+2023-02-15 Mike Gabriel
+
+        * Merge branch 'c++17' into 'main' (2b74dfe)
+
+2023-02-12 Luca Weiss
+
+        * Upgrade C++ standard to C++17 (7f41a2e)
+
+2023-02-07 Ivo Xavier
+
+        * Translated using Weblate (Portuguese) (23c2172)
+
+2023-02-06 Sergii Horichenko
+
+        * Translated using Weblate (Ukrainian) (f745bc2)
+
+2023-02-05 gnu-ewm
+
+        * Translated using Weblate (Polish) (bc62743)
+
 2023-02-05 Mike Gabriel
 
-        * Release 0.1.2 (HEAD -> main, tag: 0.1.2)
+        * po/url-dispatcher.pot: Drop file. Obsolete. (8450eb8)
+        * Release 0.1.2 (0f65184) (tag: 0.1.2)
 
 2023-02-04 Allan Nordhøy
 
