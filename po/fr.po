@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2023-01-14 17:50+0000\n"
-"Last-Translator: Timothy G. <22472919+GTimothy@users.noreply.github.com>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/lomiri/lomiri-url-"
-"dispatcher/fr/>\n"
+"PO-Revision-Date: 2024-03-11 08:26+0000\n"
+"Last-Translator: saveurlinux <cosse@codelutin.com>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-url-dispatcher/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 5.5-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
@@ -25,7 +25,7 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri ;URL ;dispatcher ;request ;open ;application ;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
@@ -34,7 +34,7 @@ msgstr "Adresse non reconnue"
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "Impossible d'accéder aux adresses \"%1\"."
 
 #: data/bad-url.qml:35
 msgid "OK"
@@ -46,11 +46,11 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URL (par exemple : 'https://example.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "Envoyer l'URL"
 
 #~ msgid "Ubuntu can't open addresses of type “%1”."
 #~ msgstr "Ubuntu ne peut pas ouvrir des adresses du type \"%1\"."
