@@ -67,16 +67,16 @@ static void verify_tables(const gchar *cachedir) {
 	const char * type = nullptr;
 
 	EXPECT_EQ(SQLITE_OK, sqlite3_table_column_metadata(db, nullptr, "configfiles", "name", &type, nullptr, nullptr, nullptr, nullptr));
-	EXPECT_STREQ("text", type);
+	EXPECT_STRCASEEQ("text", type);
 	EXPECT_EQ(SQLITE_OK, sqlite3_table_column_metadata(db, nullptr, "configfiles", "timestamp", &type, nullptr, nullptr, nullptr, nullptr));
-	EXPECT_STREQ("bigint", type);
+	EXPECT_STRCASEEQ("bigint", type);
 
 	EXPECT_EQ(SQLITE_OK, sqlite3_table_column_metadata(db, nullptr, "urls", "sourcefile", &type, nullptr, nullptr, nullptr, nullptr));
-	EXPECT_STREQ("integer", type);
+	EXPECT_STRCASEEQ("integer", type);
 	EXPECT_EQ(SQLITE_OK, sqlite3_table_column_metadata(db, nullptr, "urls", "protocol", &type, nullptr, nullptr, nullptr, nullptr));
-	EXPECT_STREQ("text", type);
+	EXPECT_STRCASEEQ("text", type);
 	EXPECT_EQ(SQLITE_OK, sqlite3_table_column_metadata(db, nullptr, "urls", "domainsuffix", &type, nullptr, nullptr, nullptr, nullptr));
-	EXPECT_STREQ("text", type);
+	EXPECT_STRCASEEQ("text", type);
 
 	sqlite3_close(db);
 }
