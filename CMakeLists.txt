@@ -77,6 +77,11 @@ include_directories(${SQLITE_INCLUDE_DIRS})
 pkg_check_modules(APPARMOR REQUIRED libapparmor)
 include_directories(${APPARMOR_INCLUDE_DIRS})
 
+if(enable_mirclient)
+  pkg_search_module(MIR REQUIRED mir1client mirclient)
+  include_directories(${MIR_INCLUDE_DIRS})
+endif()
+
 if(${LOCAL_INSTALL})
   set(DBUSSERVICEDIR "${CMAKE_INSTALL_DATADIR}/dbus-1/services/")
 else()

@@ -59,6 +59,12 @@ target_link_libraries(dispatcher-lib
 	${LOMIRI_APP_LAUNCH_LIBRARIES}
 )
 
+if(enable_mirclient)
+  target_link_libraries(dispatcher-lib
+	${MIR_LIBRARIES}
+  )
+endif()
+
 ###########################
 # URL DB Lib
 ###########################
