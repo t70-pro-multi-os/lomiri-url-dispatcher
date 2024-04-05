@@ -15,7 +15,7 @@ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 	dh $@
 
 ENABLE_MIRCLIENT = $(shell \
-	[ -e /usr/include/mir1client ] \
+	dpkg-vendor --derives-from Ubuntu \
 		&& echo '-Denable_mirclient=ON' \
 		|| echo '-Denable_mirclient=OFF')
 
