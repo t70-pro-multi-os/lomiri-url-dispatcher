@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2024-04-01 13:51+0000\n"
+"PO-Revision-Date: 2024-04-08 03:25+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
 "lomiri/lomiri-url-dispatcher/zh_Hans/>\n"
@@ -21,20 +21,20 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
-msgstr ""
+msgstr "Lomiri URL 调度器 GUI"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri;URL;调度器;请求;打开;应用;应用程序;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
-msgstr ""
+msgstr "无法识别的地址"
 
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "无法打开“%1”地址。"
 
 #: data/bad-url.qml:35
 msgid "OK"
@@ -42,12 +42,12 @@ msgstr "好的"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
-msgstr ""
+msgstr "URL 调度器 GUI"
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URL（例如“https://example.com”）"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "发送 URL"
