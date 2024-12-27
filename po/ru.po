@@ -10,8 +10,8 @@ msgstr ""
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
 "PO-Revision-Date: 2023-02-18 17:33+0000\n"
 "Last-Translator: Sergii Horichenko <m@sgg.im>\n"
-"Language-Team: Russian <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-url-dispatcher/ru/>\n"
+"Language-Team: Russian <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"url-dispatcher/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,8 +27,8 @@ msgstr "Графический интерфейс диспетчера URL-ад�
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
 msgstr ""
-"Lomiri;URL;dispatcher;request;open;application;приложение;программа;диспетчер"
-";запрос;открыть;"
+"Lomiri;URL;dispatcher;request;open;application;приложение;программа;"
+"диспетчер;запрос;открыть;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
