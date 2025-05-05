@@ -1,6 +1,172 @@
+2025-05-05 Mike Gabriel
+
+        * Release 0.1.4 (HEAD -> main, tag: 0.1.4)
+
+2025-03-17 Wachid Adi Nugroho
+
+        * Translated using Weblate (Indonesian) (3f108fc)
+
+2025-03-16 Adolfo Jayme Barrientos
+
+        * Translated using Weblate (Spanish) (367c413)
+
+2025-02-01 Milo Ivir
+
+        * Translated using Weblate (Croatian) (2204c7d)
+
+2025-01-12 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (06ca398)
+
+2024-12-28 Hosted Weblate
+
+        * Update translation files (7e39151)
+
+2024-12-27 Hosted Weblate
+
+        * Update translation files (fa478e1)
+
+2024-12-16 Distant Prince
+
+        * Translated using Weblate (English (Canada)) (3037921)
+
+2024-10-29 Joan CiberSheep
+
+        * Translated using Weblate (Catalan) (15a6b75)
+
+2024-10-27 Mike Gabriel
+
+        * Merge branch 'add/lomiri-url-dispatcher-gui-separate' into 'main'
+          (2877123)
+
+2024-10-25 OPNA2608
+
+        * debian/lomiri-url-dispatcher-tools-gui.install: Install separate
+          lomiri-url-dispatcher-tools-gui (9370cdb)
+        * Move lomiri-url-dispatcher-gui into separate script (6512937)
+
+2024-08-16 Jack Torrent
+
+        * Translated using Weblate (Turkish) (a1d3157)
+
+2024-08-11 umesaburo sagawa
+
+        * Translated using Weblate (Japanese) (155ea46)
+
+2024-07-22 Jiri Grönroos
+
+        * Translated using Weblate (Finnish) (782e5a9)
+
+2024-04-07 复予
+
+        * Translated using Weblate (Chinese (Simplified)) (8865e2b)
+
+2024-04-05 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-against-noble-dpkgvendor'
+          into 'main' (d033c5f)
+
+2024-04-04 Ratchanan Srirattanamet
+
+        * debian/rules: check dpkg-vendor instead of checking for specific
+          B-D (f2ae206)
+
+2024-04-01 复予
+
+        * Translated using Weblate (Chinese (Simplified)) (6218918)
+
+2024-03-27 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-against-noble' into 'main'
+          (918f65c)
+
+2024-03-27 Ratchanan Srirattanamet
+
+        * debian/: allow building on Debian testing without Mir 1 (4cc405d)
+        * CMakeLists.txt: explicitly link against mir(1)client when enabled
+          (1b53ea2)
+
+2024-03-26 Ratchanan Srirattanamet
+
+        * tests/url-db-test: adapt to changes in SQLite 3.37.0 (de06d18)
+
+2024-03-23 Steve
+
+        * Translated using Weblate (French) (a0b3b8e)
+
+2024-03-09 saveurlinux
+
+        * Translated using Weblate (French) (9f90061)
+
+2023-12-27 Weblate
+
+        * Added translation using Weblate (Chinese (Simplified)
+          (zh_LATN@pinyin)) (6b6f227)
+        * Added translation using Weblate (Tamil (Sri Lanka)) (e0291e0)
+        * Added translation using Weblate (German (Walser)) (311310b)
+        * Added translation using Weblate (Meadow Mari) (4fe5048)
+        * Added translation using Weblate (Crimean Tatar) (9e7dbbc)
+        * Added translation using Weblate (Chuvash) (2dde0a9)
+        * Added translation using Weblate (Silesian) (ae42d99)
+        * Added translation using Weblate (Latin) (ad7a654)
+        * Added translation using Weblate (Venetian) (1ee25e7)
+        * Added translation using Weblate (Ossetian) (e1751bc)
+        * Added translation using Weblate (Sami (Northern)) (50255c3)
+        * Added translation using Weblate (Greenlandic) (8ca1b62)
+        * Added translation using Weblate (Assamese) (c0e4ce0)
+        * Added translation using Weblate (Haitian) (ed5876d)
+        * Added translation using Weblate (Cornish) (ef83b1a)
+        * Added translation using Weblate (Frisian) (0e87dae)
+        * Added translation using Weblate (Kashubian) (ea98499)
+        * Added translation using Weblate (Aragonese) (eb52cd0)
+        * Added translation using Weblate (Tibetan) (21b6461)
+        * Added translation using Weblate (Filipino) (4dbecb7)
+        * Added translation using Weblate (Tigrinya) (dcab8b0)
+        * Added translation using Weblate (Tatar) (41b4fdc)
+
+2023-12-26 Weblate
+
+        * Added translation using Weblate (Italian (it_CARES)) (9d9cbfb)
+
+2023-10-18 Weblate
+
+        * Added translation using Weblate (Xhosa) (1ac3122)
+        * Added translation using Weblate (Manx) (ad93451)
+        * Added translation using Weblate (Corsican) (16f4d4a)
+        * Added translation using Weblate (Chechen) (36aeb7e)
+        * Added translation using Weblate (Wolof) (8881b7f)
+        * Added translation using Weblate (Kurdish (Central)) (20ebd21)
+        * Added translation using Weblate (Uzbek) (652a0cb)
+        * Added translation using Weblate (Kyrgyz) (c6d17a8)
+        * Added translation using Weblate (Kurdish) (59ab3f8)
+        * Added translation using Weblate (Sotho (Southern)) (e0cd9e0)
+        * Added translation using Weblate (Kannada) (41a26c4)
+        * Added translation using Weblate (Kazakh) (e812d02)
+        * Added translation using Weblate (Faroese) (ed94ec7)
+        * Added translation using Weblate (Nepali) (245fce2)
+        * Added translation using Weblate (Norwegian Nynorsk) (1aff3d9)
+        * Added translation using Weblate (Interlingua) (11fd5d5)
+        * Added translation using Weblate (Swahili) (78b22e1)
+        * Added translation using Weblate (Afrikaans) (b9f62c6)
+        * Added translation using Weblate (Marathi) (ddae088)
+        * Added translation using Weblate (Vietnamese) (180351d)
+        * Added translation using Weblate (Odia) (bd3f05d)
+        * Added translation using Weblate (Occitan) (bf94def)
+        * Added translation using Weblate (Bengali) (8261e4a)
+        * Added translation using Weblate (Estonian) (5be300f)
+        * Added translation using Weblate (Irish) (b7b1238)
+
+2023-09-06 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (e5bae41)
+
+2023-08-12 NPL
+
+        * Translated using Weblate (Japanese) (f09038c)
+
 2023-07-26 Marius Gripsgard
 
-        * Release 0.1.3 (HEAD -> main, tag: 0.1.3)
+        * Release 0.1.3 (95a633a) (tag: 0.1.3)
 
 2023-06-30 Rudra Harsh V.Singh
 
