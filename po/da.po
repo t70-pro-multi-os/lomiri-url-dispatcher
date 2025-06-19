@@ -8,21 +8,24 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2025-06-20 15:43+0000\n"
+"Last-Translator: Øjvind Fritjof Arnfred <fritjof@mencagli-arnfred.dk>\n"
+"Language-Team: Danish <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-url-dispatcher/da/>\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
-msgstr ""
+msgstr "Lomiri URL Dispatcher GUI"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri;URL;dispatcher;forespørgsel;åbn;program;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
@@ -35,7 +38,7 @@ msgstr ""
 
 #: data/bad-url.qml:35
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
