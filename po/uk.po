@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2023-02-06 17:51+0000\n"
-"Last-Translator: Sergii Horichenko <m@sgg.im>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"url-dispatcher/uk/>\n"
+"PO-Revision-Date: 2025-09-28 08:02+0000\n"
+"Last-Translator: Libre Fox <libre_fox@ilyamikcoder.com>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-url-dispatcher/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.16-dev\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.14-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
@@ -26,9 +26,7 @@ msgstr "Графічний інтерфейс диспетчера URL-адре�
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
-"Lomiri;URL;диспетчер;запит;відкрити;програма;dispatcher;request;open;"
-"application;"
+msgstr "Lomiri;URL;диспетчер;запит;відкрити;програма;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
@@ -37,7 +35,7 @@ msgstr "Невизначена адреса"
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr "Не вдається відкрити адреси \"%1\"."
+msgstr "Не вдається відкрити адреси “%1”."
 
 #: data/bad-url.qml:35
 msgid "OK"
@@ -49,7 +47,7 @@ msgstr "Графічний інтерфейс диспетчера URL-адре�
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr "URL (напр. \"https://example.com\")"
+msgstr "URL (напр. 'https://example.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
