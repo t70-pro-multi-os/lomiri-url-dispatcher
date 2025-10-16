@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2025-10-12 21:07+0000\n"
+"PO-Revision-Date: 2025-10-23 10:02+0000\n"
 "Last-Translator: Joana R <git@joana.click>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-url-dispatcher/eu/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 5.14.1-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
@@ -42,12 +42,12 @@ msgstr "Ados"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
-msgstr ""
+msgstr "URL hasieratzailearen Interfaze Grafikoa"
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URLa (adib. 'https://adibidea.eus')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "Bidali URLa"
