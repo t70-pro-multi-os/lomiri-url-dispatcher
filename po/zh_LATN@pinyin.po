@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-url-dispatcher\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2025-11-11 13:51+0000\n"
+"PO-Revision-Date: 2025-11-20 10:51+0000\n"
 "Last-Translator: Wenwen Luo <wenwenluo130@gmail.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
 "lomiri/lomiri-url-dispatcher/zh_LATN@pinyin/>\n"
@@ -38,16 +38,16 @@ msgstr "不能打开地址“%1”。"
 
 #: data/bad-url.qml:35
 msgid "OK"
-msgstr ""
+msgstr "确认"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
-msgstr ""
+msgstr "不匹配GUI的网页"
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "网页 (例如 'https://example.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "发送URL"
