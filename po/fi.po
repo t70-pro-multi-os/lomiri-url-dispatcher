@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2024-07-29 13:09+0000\n"
+"PO-Revision-Date: 2026-01-25 15:46+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "url-dispatcher/fi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
@@ -29,12 +29,12 @@ msgstr ""
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
-msgstr ""
+msgstr "Tunnistamaton osoite"
 
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "Ei voi avata “%1”-osoitteita."
 
 #: data/bad-url.qml:35
 msgid "OK"
@@ -46,7 +46,7 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URL-osoite (esim. 'https://example.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
