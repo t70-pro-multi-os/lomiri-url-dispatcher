@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2026-01-10 11:04+0000\n"
+"PO-Revision-Date: 2026-01-25 18:06+0000\n"
 "Last-Translator: BoneNI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/lomiri/lomiri-url-"
 "dispatcher/lo/>\n"
@@ -17,24 +17,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
-msgstr ""
+msgstr "ສ່ວນຕິດຕໍ່ຜູ້ໃຊ້ຕົວຈັດການສົ່ງ URL ຂອງ Lomiri"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri;URL;ຕົວຈັດການ;ຄຳຮ້ອງ;ເປີດ;ແອັບພລິເຄຊັນ;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
-msgstr ""
+msgstr "ທີ່ຢູ່ທີ່ບໍ່ຮູ້ຈັກ"
 
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "ບໍ່ສາມາດເປີດທີ່ຢູ່ “%1” ໄດ້."
 
 #: data/bad-url.qml:35
 msgid "OK"
@@ -42,12 +42,12 @@ msgstr "ຕົກລົງ"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
-msgstr ""
+msgstr "ສ່ວນຕິດຕໍ່ຜູ້ໃຊ້ຕົວຈັດການສົ່ງ URL"
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URL (ຕົວຢ່າງ: 'https://example.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "ສົ່ງ URL"
