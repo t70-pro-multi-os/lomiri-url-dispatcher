@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-04 17:00+0000\n"
-"PO-Revision-Date: 2024-08-23 11:08+0000\n"
-"Last-Translator: Jack Torrent <mertgor@masscollabs.xyz>\n"
+"PO-Revision-Date: 2026-01-30 10:33+0000\n"
+"Last-Translator: mahmucan nahmudo <erenbalik76@protonmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "url-dispatcher/tr/>\n"
 "Language: tr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7.1-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
@@ -26,7 +26,7 @@ msgstr "Lomiri URL Dağıtıcı GUI'si"
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 #, fuzzy
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr "Lomiri;URL;dispatcher;request;open;application;"
+msgstr "Lomiri;URL;gönderici;istek;açık;başvuru;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
