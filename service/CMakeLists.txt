@@ -34,6 +34,7 @@ if(enable_mirclient)
 	overlay-tracker-mir.cpp
   )
   add_definitions(-DUSE_MIRCLIENT=1)
+  add_compile_definitions(LAL_USE_MIRCLIENT=1)
 endif()
 
 add_library(dispatcher-lib STATIC
