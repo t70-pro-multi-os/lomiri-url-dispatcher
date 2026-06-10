@@ -22,7 +22,6 @@ MainView {
 	applicationName: "com.lomiri.url-dispatcher.bad-url-prompt"
 	automaticOrientation: true
 	backgroundColor: "transparent"
-	anchors.fill: parent
 
 	Component {
 		id: dialog

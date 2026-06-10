@@ -25,7 +25,7 @@ int
 main (int argc, char * argv[])
 {
     try {
-        lomiri::app_launch::Helper::setExec({"qmlscene", QML_BAD_URL});
+        lomiri::app_launch::Helper::setExec({QML_RUNNER_BIN, QML_BAD_URL});
         return EXIT_SUCCESS;
     } catch (std::runtime_error &e) {
         g_warning("Unable to set helper: %s", e.what());
