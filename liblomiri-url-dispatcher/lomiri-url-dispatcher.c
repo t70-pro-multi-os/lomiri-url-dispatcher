@@ -20,6 +20,7 @@
 
 typedef struct _dispatch_data_t dispatch_data_t;
 struct _dispatch_data_t {
+	GDBusConnection *bus;
 	LomiriURLDispatchCallback cb;
 	gpointer user_data;
 	gchar * url;
@@ -50,6 +51,7 @@ lomiri_url_dispatched (GObject * obj, GAsyncResult * res, gpointer user_data)
 		}
 	}
 
+	g_object_unref(dispatch_data->bus);
 	g_free(dispatch_data->url);
 	g_free(dispatch_data->package);
 	g_free(dispatch_data);
@@ -75,16 +77,13 @@ lomiri_url_dispatch_send_restricted (const gchar * url, const gchar * package, L
 		return;
 	}
 
-	dispatch_data_t * dispatch_data = NULL;
-	
-	if (cb != NULL) {
-		dispatch_data = g_new0(dispatch_data_t, 1);
-
-		dispatch_data->cb = cb;
-		dispatch_data->user_data = user_data;
-		dispatch_data->url = g_strdup(url);
-		dispatch_data->package = g_strdup(package);
-	}
+	// Freed in the lomiri_url_dispatched() callback
+	dispatch_data_t *dispatch_data = g_new0(dispatch_data_t, 1);
+	dispatch_data->bus = bus;
+	dispatch_data->cb = cb;
+	dispatch_data->user_data = user_data;
+	dispatch_data->url = g_strdup(url);
+	dispatch_data->package = g_strdup(package);
 
 	g_dbus_connection_call(bus,
 	                       "com.lomiri.URLDispatcher",
@@ -96,14 +95,12 @@ lomiri_url_dispatch_send_restricted (const gchar * url, const gchar * package, L
 	                       G_DBUS_CALL_FLAGS_NONE,
 	                       -1, /* timeout */
 	                       NULL, /* cancelable */
-	                       cb != NULL ? lomiri_url_dispatched : NULL,
+	                       lomiri_url_dispatched,
 	                       dispatch_data);
 
 	if (cb == NULL) {
 		g_dbus_connection_flush_sync(bus, NULL, NULL);
 	}
-
-	g_object_unref(bus);
 
 	return;
 }
