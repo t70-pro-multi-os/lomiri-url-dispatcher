@@ -5,6 +5,8 @@ import Lomiri.Components.ListItems 1.3
 MainView {
 	applicationName: "lomiri-url-dispatcher-gui"
 
+	Component.onCompleted: i18n.domain = "lomiri-url-dispatcher"
+
 	Page {
 		header: PageHeader {
 			title: i18n.tr("URL Dispatcher GUI")
