@@ -39,5 +39,8 @@ MainView {
 		}
 	}
 
-	Component.onCompleted: PopupUtils.open(dialog)
+	Component.onCompleted: {
+		i18n.domain = "lomiri-url-dispatcher"
+		PopupUtils.open(dialog)
+	}
 }

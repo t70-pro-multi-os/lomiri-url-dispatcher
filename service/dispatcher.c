@@ -52,34 +52,46 @@ register_dbus_errors ()
 	return;
 }
 
+typedef struct {
+	GDBusMethodInvocation *invocation; // the dispatch-url request
+	gchar *url; // invalid url
+} bad_url_data_t;
+
 /* We should have the PID now so we can make sure to file the
    problem on the right package. */
 static void
 recoverable_problem_file (GObject * obj, GAsyncResult * res, gpointer user_data)
 {
-	gchar * badurl = (gchar *)user_data;
+	bad_url_data_t *pid_req_userdata = (bad_url_data_t *) user_data;
+	gchar *badurl = pid_req_userdata->url;
 	GVariant * pid_tuple = NULL;
 	GError * error = NULL;
 
 	pid_tuple = g_dbus_connection_call_finish(G_DBUS_CONNECTION(obj), res, &error);
 	if (error != NULL) {
 		g_warning("Unable to get PID for calling program with URL '%s': %s", badurl, error->message);
-		g_free(badurl);
 		g_error_free(error);
-		return;
+	} else {
+		guint32 pid = 0;
+		g_variant_get(pid_tuple, "(u)", &pid);
+		g_variant_unref(pid_tuple);
+
+		/* Popup the bad url dialog */
+		overlay_tracker_badurl(tracker, pid, badurl);
+
+		/* Log the bad url request */
+		g_warning("Unable to open url '%s' requested from pid '%u'.", badurl, pid);
 	}
 
-	guint32 pid = 0;
-	g_variant_get(pid_tuple, "(u)", &pid);
-	g_variant_unref(pid_tuple);
+	// Respond to the original dispatch-url request, now that we got the client's pid
+	g_dbus_method_invocation_return_error(pid_req_userdata->invocation,
+		url_dispatcher_error_quark(),
+		ERROR_BAD_URL,
+		"URL '%s' is not handleable by the URL Dispatcher",
+		badurl);
 
-	/* Popup the bad url dialog */
-	overlay_tracker_badurl(tracker, pid, badurl);
-
-    /* Log the bad url request */
-    g_warning("Unable to open url '%s' requested from pid '%u'.", badurl, pid);
-
-	g_free(badurl);
+	g_free(pid_req_userdata->url);
+	g_free(pid_req_userdata);
 
 	return;
 }
@@ -108,6 +120,10 @@ bad_url (GDBusMethodInvocation * invocation, const gchar * url)
 	const gchar * sender = g_dbus_method_invocation_get_sender(invocation);
 	GDBusConnection * conn = g_dbus_method_invocation_get_connection(invocation); /* transfer: none */
 
+	bad_url_data_t *pid_req_userdata = g_new0(bad_url_data_t, 1);
+	pid_req_userdata->invocation = invocation;
+	pid_req_userdata->url = g_strdup(url);
+
 	g_dbus_connection_call(conn,
 		"org.freedesktop.DBus",
 		"/",
@@ -119,13 +135,7 @@ bad_url (GDBusMethodInvocation * invocation, const gchar * url)
 		-1, /* timeout */
 		NULL, /* cancellable */
 		recoverable_problem_file,
-		g_strdup(url));
-
-	g_dbus_method_invocation_return_error(invocation,
-		url_dispatcher_error_quark(),
-		ERROR_BAD_URL,
-		"URL '%s' is not handleable by the URL Dispatcher",
-		url);
+		pid_req_userdata);
 
 	return TRUE;
 }
