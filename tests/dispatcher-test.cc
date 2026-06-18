@@ -26,6 +26,23 @@
 #include "url-db.h"
 #include "apparmor-mock.h"
 
+/* Helper function to run the mainloop until some condition or a timeout is reached.
+   Needed to process callbacks because tests are not running the mainloop otherwise. */
+static void run_mainloop_until(gboolean (*condition)(), unsigned int timeout_seconds)
+{
+	gboolean timed_out = FALSE;
+	guint timeout_id = g_timeout_add_seconds(timeout_seconds, [](gpointer d) -> gboolean {
+		*static_cast<gboolean *>(d) = TRUE;
+		return G_SOURCE_REMOVE;
+	}, &timed_out);
+	while (!condition() && !timed_out) {
+		g_main_context_iteration(nullptr, TRUE);
+	}
+	if (!timed_out) {
+		g_source_remove(timeout_id);
+	}
+}
+
 class DispatcherTest : public ::testing::Test
 {
 	private:
@@ -75,16 +92,18 @@ class DispatcherTest : public ::testing::Test
 			mainloop = g_main_loop_new(nullptr, FALSE);
 			dispatcher_init(mainloop, reinterpret_cast<OverlayTracker *>(&tracker));
 
+			/* Wait until initialization is done */
+			run_mainloop_until([](){ return dispatcher_is_name_acquired(); }, 5);
+			ASSERT_TRUE(dispatcher_is_name_acquired());
+
 			return;
 		}
 
 		virtual void TearDown() {
 			dispatcher_shutdown();
 
-			/* Clean up queued events */
-			while (g_main_context_pending(nullptr)) {
-				g_main_context_iteration(nullptr, TRUE);
-			}
+			/* Process remaining events */
+			g_main_context_iteration(nullptr, FALSE);
 
 			g_main_loop_unref(mainloop);
 

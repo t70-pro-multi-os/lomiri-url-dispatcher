@@ -27,6 +27,8 @@
 static OverlayTracker * tracker = NULL;
 static GCancellable * cancellable = NULL;
 static ServiceIfaceComLomiriURLDispatcher * skel = NULL;
+static guint dbus_name_id = 0;
+static gboolean dbus_name_acquired = FALSE;
 static GRegex * applicationre = NULL;
 static GRegex * appidre = NULL;
 static GRegex * genericre = NULL;
@@ -508,10 +510,24 @@ dispatcher_url_to_appid (const gchar * url, gchar ** out_appid, const gchar ** o
 	return FALSE;
 }
 
+gboolean
+dispatcher_is_name_acquired ()
+{
+	return dbus_name_acquired;
+}
+
+/* Callback for g_bus_own_name_on_connection() */
+static void
+name_acquired (GDBusConnection * con, const gchar * name, gpointer user_data)
+{
+	dbus_name_acquired = TRUE;
+}
+
 /* We're goin' down cap'n */
 static void
 name_lost (GDBusConnection * con, const gchar * name, gpointer user_data)
 {
+	dbus_name_acquired = FALSE;
 	GMainLoop * mainloop = (GMainLoop *)user_data;
 	g_warning("Unable to get name '%s'", name);
 	g_main_loop_quit(mainloop);
@@ -546,10 +562,10 @@ bus_got (GObject * obj, GAsyncResult * res, gpointer user_data)
 		return;
 	}
 
-	g_bus_own_name_on_connection(bus,
+	dbus_name_id = g_bus_own_name_on_connection(bus,
 		"com.lomiri.URLDispatcher",
 		G_BUS_NAME_OWNER_FLAGS_NONE, /* flags */
-		NULL, /* name acquired */
+		name_acquired,
 		name_lost,
 		user_data, NULL); /* user data */
 
@@ -564,6 +580,7 @@ dispatcher_init (GMainLoop * mainloop, OverlayTracker * intracker)
 {
 	tracker = intracker;
 	cancellable = g_cancellable_new();
+	dbus_name_acquired = FALSE;
 
 	urldb = url_db_create_database();
 	g_return_val_if_fail(urldb != NULL, FALSE);
@@ -587,6 +604,15 @@ gboolean
 dispatcher_shutdown ()
 {
 	g_cancellable_cancel(cancellable);
+
+	if (dbus_name_id != 0) {
+		g_bus_unown_name(dbus_name_id);
+		dbus_name_id = 0;
+		dbus_name_acquired = FALSE;
+	}
+	if (g_dbus_interface_skeleton_get_connection(G_DBUS_INTERFACE_SKELETON(skel)) != NULL) {
+		g_dbus_interface_skeleton_unexport(G_DBUS_INTERFACE_SKELETON(skel));
+	}
 
 	g_object_unref(cancellable);
 	g_object_unref(skel);
