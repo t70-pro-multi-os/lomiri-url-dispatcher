@@ -54,6 +54,7 @@ class FakeURLDispatcherService:
         """Stop the fake URL Dispatcher service."""
         self.dbus_mock_server.terminate()
         self.dbus_mock_server.wait()
+        self.dbus_mock_server.stdout.close()
 
     def get_last_dispatch_url_call_parameter(self):
         """Return the parameter used in the last call to dispatch URL."""
