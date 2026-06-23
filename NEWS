@@ -1,3 +1,15 @@
+Overview of changes in lomiri-url-dispatcher 0.1.5
+
+  - CMakeLists.txt: fix enable_mirclient build.
+  - CMakeLists: Set minimum CMake to 3.12.
+  - CMakeLists.txt: remove obsolete Debian libexecdir handling.
+  - tests: revive the fake-dispatcher test.
+  - Fix translations.
+  - Fix race condition when showing bad-url.qml.
+  - tests: fully initialize dispatcher, don't wait on teardown.
+  - Translation updates (thanks to all contributors on
+    hosted.weblate.org).
+
 Overview of changes in lomiri-url-dispatcher 0.1.4
 
   - Move lomiri-url-dispatcher-gui into separate script.

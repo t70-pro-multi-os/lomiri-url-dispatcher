@@ -1,6 +1,211 @@
+2026-06-24 Mike Gabriel
+
+        * Release 0.1.5 (HEAD -> main, tag: 0.1.5)
+
+2026-06-20 Mike Gabriel
+
+        * Merge branch 'personal/jbicha/fix-mirclient-build' into 'main'
+          (1d69895)
+
+2026-04-27 Jeremy Bícha
+
+        * CMakeLists.txt: fix enable_mirclient build (e0748a9)
+        * CMakeLists: Set minimum CMake to 3.12 (b213205)
+
+2026-06-19 Mike Gabriel
+
+        * Merge branch 'personal/jbicha/debian-libexec' into 'main' (f2aed8c)
+
+2026-04-27 Jeremy Bícha
+
+        * CMakeLists.txt: remove obsolete Debian libexecdir handling
+          (71adc13)
+
+2026-06-19 Mike Gabriel
+
+        * Merge branch 'personal/henrikschnor/test-fake-dispatcher' into
+          'main' (1c21fc5)
+
+2026-06-17 Henrik Schnor
+
+        * debian: add python3-fixtures runtime dependency (f3b48ec)
+        * tests: revive the fake-dispatcher test (7f6dfdf)
+
+2026-06-19 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/henrikschnor/fix-bad-url' into 'main'
+          (f34f0c3)
+
+2026-06-15 Henrik Schnor
+
+        * Fix translations (f40c262)
+
+2026-06-11 Henrik Schnor
+
+        * Fix race condition when showing bad-url.qml (ef161bb)
+
+2026-06-18 Mike Gabriel
+
+        * Merge branch 'personal/sunweaver/d-control-systemd-dev' into 'main'
+          (01133b0)
+        * d/control: Update B-D on systemd -> system-dev [linux-any].
+          (0f18913)
+
+2026-06-18 Henrik Schnor
+
+        * Revert "debian: find systemd pkg-config in systemd-dev" (dee2f09)
+
+2026-06-18 Maciej Sopyło
+
+        * Merge branch 'personal/henrikschnor/fix-dispatcher-test-hang' into
+          'main' (232625a)
+
+2026-06-18 Henrik Schnor
+
+        * debian: find systemd pkg-config in systemd-dev (6b49474)
+
+2026-06-17 Henrik Schnor
+
+        * tests: fully initialize dispatcher, don't wait on teardown
+          (71475b0)
+
+2026-06-18 Mike Gabriel
+
+        * Merge branch 'personal/sunweaver/fix-building-against-testing' into
+          'main' (4bfe91c)
+
+2026-04-29 Mike Gabriel
+
+        * d/control: Drop from B-D: python3-nose. Test is currently disabled
+          and python3-nose is getting removed from distros.
+          (86c0a8c)
+
+2026-05-05 Alyaksandr Koshal
+
+        * Translated using Weblate (Belarusian) (89100f6)
+
+2026-03-06 Łukasz Pawłowski
+
+        * Translated using Weblate (Kashubian) (5bf9533)
+
+2026-03-04 Andi Chandler
+
+        * Translated using Weblate (English (United Kingdom)) (92f8e44)
+
+2026-03-02 Jarlaxle Baenre
+
+        * Translated using Weblate (Spanish) (d770585)
+
+2026-02-26 Steve
+
+        * Translated using Weblate (French (Switzerland)) (7a4890f)
+
+2026-02-20 Satyaakam Goswami
+
+        * Translated using Weblate (Hindi) (b0a3a78)
+
+2026-02-03 Midrielen
+
+        * Translated using Weblate (Finnish) (8163eb9)
+
+2026-01-29 mahmucan nahmudo
+
+        * Translated using Weblate (Turkish) (607e066)
+
+2026-01-25 BoneNI
+
+        * Translated using Weblate (Lao) (660dec6)
+
+2026-01-25 Jiri Grönroos
+
+        * Translated using Weblate (Finnish) (02037eb)
+
+2026-01-10 BoneNI
+
+        * Translated using Weblate (Lao) (d86db0e)
+
+2025-12-20 Vini Moraes
+
+        * Translated using Weblate (Portuguese (Brazil)) (f7a42c8)
+
+2025-11-26 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (551b1c0)
+
+2025-11-17 Wenwen Luo
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (7ad6f47)
+
+2025-11-10 Wenwen Luo
+
+        * Translated using Weblate (Chinese (Simplified) (zh_LATN@pinyin))
+          (6c666f0)
+
+2025-10-30 Omer I.S.
+
+        * Translated using Weblate (Hebrew) (1c28088)
+
+2025-10-17 Joana R
+
+        * Translated using Weblate (Basque) (4281efd)
+
+2025-10-06 Joana R
+
+        * Translated using Weblate (Basque) (b87c85d)
+
+2025-09-21 Libre Fox
+
+        * Translated using Weblate (Ukrainian) (4720317)
+
+2025-09-02 Milo Ivir
+
+        * Translated using Weblate (Croatian) (403231b)
+
+2025-08-31 Niko
+
+        * Translated using Weblate (Serbian) (f763aac)
+
+2025-08-11 Bảo Nam (Namm)
+
+        * Translated using Weblate (Vietnamese) (372410d)
+
+2025-08-07 Alagirisamy Rengaraj
+
+        * Translated using Weblate (Tamil) (53f5761)
+
+2025-07-25 ButterflyOfFire
+
+        * Translated using Weblate (Kabyle) (f05a0a4)
+
+2025-07-11 Alioc
+
+        * Translated using Weblate (Chinese (Simplified Han script))
+          (39fead4)
+
+2025-06-27 phmqXPD
+
+        * Translated using Weblate (Vietnamese) (1cd1e6f)
+
+2025-06-27 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (245f277)
+
+2025-06-19 Øjvind Fritjof Arnfred
+
+        * Translated using Weblate (Danish) (44ced28)
+
+2025-05-19 Ida Brenna
+
+        * Translated using Weblate (Norwegian Bokmål) (1b7f735)
+
+2025-05-05 Priit Jõerüüt
+
+        * Translated using Weblate (Estonian) (cfc1be8)
+
 2025-05-05 Mike Gabriel
 
-        * Release 0.1.4 (HEAD -> main, tag: 0.1.4)
+        * Release 0.1.4 (8aa0529) (tag: 0.1.4)
 
 2025-03-17 Wachid Adi Nugroho
 
