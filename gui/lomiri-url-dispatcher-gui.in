@@ -1,3 +1,0 @@
-#!/bin/sh
-
-exec qmlscene "${APP_DIR}"/@CMAKE_INSTALL_FULL_DATADIR@/lomiri-url-dispatcher/gui/lomiri-url-dispatcher-gui.qml

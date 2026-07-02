@@ -1,6 +1,9 @@
 include(FindGettext)
 
+find_package(Qt5 REQUIRED COMPONENTS Gui Qml Quick)
+
 install(FILES
+	bad-url.qml
 	lomiri-url-dispatcher-gui.qml
 	lomiri-url-dispatcher-gui.svg
 	DESTINATION "${CMAKE_INSTALL_DATADIR}/lomiri-url-dispatcher/gui/")
@@ -17,7 +20,8 @@ add_custom_target(${DESKTOP_FILE} ALL
             -d ${CMAKE_SOURCE_DIR}/po
 )
 
-configure_file(lomiri-url-dispatcher-gui.in lomiri-url-dispatcher-gui @ONLY)
-install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/lomiri-url-dispatcher-gui
-  DESTINATION ${CMAKE_INSTALL_BINDIR}
+add_executable(lomiri-url-dispatcher-qml-runner qml-runner.cpp)
+target_link_libraries(lomiri-url-dispatcher-qml-runner PRIVATE Qt5::Gui Qt5::Qml Qt5::Quick)
+install(TARGETS lomiri-url-dispatcher-qml-runner
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )

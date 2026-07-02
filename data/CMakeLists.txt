@@ -75,12 +75,3 @@ configure_file("lomiri-url-dispatcher.hook.in"
 	@ONLY
 )
 
-###########################
-# QML
-###########################
-
-install(
-FILES
-bad-url.qml
-DESTINATION ${datadir}/lomiri-url-dispatcher
-)

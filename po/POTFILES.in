@@ -1,4 +1,4 @@
-data/bad-url.qml
+gui/bad-url.qml
 gui/lomiri-url-dispatcher-gui.qml
 liblomiri-url-dispatcher/lomiri-url-dispatcher.c
 liblomiri-url-dispatcher/lomiri-url-dispatcher.h
