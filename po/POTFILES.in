@@ -1,5 +1,7 @@
-gui/bad-url.qml
-gui/lomiri-url-dispatcher-gui.qml
+gui/qml5/bad-url.qml
+gui/qml5/lomiri-url-dispatcher-gui.qml
+gui/qml6/bad-url.qml
+gui/qml6/lomiri-url-dispatcher-gui.qml
 liblomiri-url-dispatcher/lomiri-url-dispatcher.c
 liblomiri-url-dispatcher/lomiri-url-dispatcher.h
 service/bad-url/exec-tool.cpp
