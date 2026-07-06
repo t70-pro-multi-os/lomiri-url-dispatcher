@@ -1,6 +1,6 @@
-import QtQuick 2.4
-import Lomiri.Components 1.3
-import Lomiri.Components.ListItems 1.3
+import QtQuick
+import Lomiri.Components
+import Lomiri.Components.ListItems
 
 MainView {
 	applicationName: "lomiri-url-dispatcher-gui"

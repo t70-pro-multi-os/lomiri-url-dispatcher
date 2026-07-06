@@ -14,9 +14,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import QtQuick 2.4
-import Lomiri.Components 1.3
-import Lomiri.Components.Popups 1.3
+import QtQuick
+import Lomiri.Components
+import Lomiri.Components.Popups
 
 MainView {
 	applicationName: "com.lomiri.url-dispatcher.bad-url-prompt"
