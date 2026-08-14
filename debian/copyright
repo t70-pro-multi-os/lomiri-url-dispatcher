@@ -19,8 +19,9 @@ Files: .bzrignore
  docs/URL*Dispatcher*Architecture.svg
  gui/CMakeLists.txt
  gui/lomiri-url-dispatcher-gui.desktop.in
- gui/lomiri-url-dispatcher-gui.qml
  gui/lomiri-url-dispatcher-gui.svg
+ gui/qml5/lomiri-url-dispatcher-gui.qml
+ gui/qml6/lomiri-url-dispatcher-gui.qml
  liblomiri-url-dispatcher/lomiri-url-dispatcher.pc.in
  po/CMakeLists.txt
  po/genpotfiles.sh
@@ -87,7 +88,8 @@ Copyright: 2013, Canonical, Ltd.
   2017, Canonical, Ltd.
 License: LGPL-3
 
-Files: data/bad-url.qml
+Files: gui/qml5/bad-url.qml
+ gui/qml6/bad-url.qml
  service/bad-url/exec-tool.cpp
  service/glib-thread.cpp
  service/glib-thread.h
