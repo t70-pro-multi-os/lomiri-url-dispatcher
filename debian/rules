@@ -20,13 +20,26 @@ ENABLE_MIRCLIENT = $(shell \
 		|| echo '-Denable_mirclient=OFF')
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DCMAKE_BUILD_TYPE=debug $(ENABLE_MIRCLIENT)
+	dh_auto_configure --builddirectory=build-qt5 -- -DCMAKE_BUILD_TYPE=debug $(ENABLE_MIRCLIENT)
+	dh_auto_configure --builddirectory=build-qt6 -- -DCMAKE_BUILD_TYPE=debug -DENABLE_QT6=ON $(ENABLE_MIRCLIENT)
+
+override_dh_auto_build:
+	dh_auto_build --builddirectory=build-qt5
+	dh_auto_build --builddirectory=build-qt6
+
+override_dh_auto_test:
+	dh_auto_test --builddirectory=build-qt5 --no-parallel
+	dh_auto_test --builddirectory=build-qt6 --no-parallel
+
+override_dh_auto_install:
+	dh_auto_install --builddirectory=build-qt5
+
+override_dh_auto_clean:
+	dh_auto_clean --builddirectory=build-qt5
+	dh_auto_clean --builddirectory=build-qt6
 
 override_dh_missing:
 	dh_missing --fail-missing
 
 override_dh_apparmor:
 	dh_apparmor --profile-name=lomiri-url-dispatcher-bad-url-helper -p lomiri-url-dispatcher
-
-override_dh_auto_test:
-	dh_auto_test --no-parallel
