@@ -1,27 +1,34 @@
 #!/usr/bin/make -f
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 export DPKG_GENSYMBOLS_CHECK_LEVEL = 4
 export G_MESSAGES_DEBUG=all
 export URL_DISPATCHER_DISABLE_RECOVERABLE_ERROR=1
-ifneq ($(DEB_BUILD_GNU_TYPE),$(DEB_HOST_GNU_TYPE))
-export DEB_BUILD_PROFILES := cross
-endif
 
-include /usr/share/dpkg/buildflags.mk
-# see FEATURE AREAS in dpkg-buildflags(1)
-export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# Ubuntu Touch builds use 3.0 (native) packaging, built on Ubuntu
+SOURCE_FORMAT = $(shell dpkg-source --print-format . | tr -d "3.0() ")
+DPKG_VENDOR = $(shell dpkg-vendor --query vendor)
+
+UBUNTU_TOUCH = OFF
+ifeq ($(DPKG_VENDOR),Ubuntu)
+ifeq ($(SOURCE_FORMAT),native)
+ UBUNTU_TOUCH = ON
+endif
+endif
 
 %:
 	dh $@
 
-ENABLE_MIRCLIENT = $(shell \
-	dpkg-vendor --derives-from Ubuntu \
-		&& echo '-Denable_mirclient=ON' \
-		|| echo '-Denable_mirclient=OFF')
-
 override_dh_auto_configure:
-	dh_auto_configure --builddirectory=build-qt5 -- -DCMAKE_BUILD_TYPE=debug $(ENABLE_MIRCLIENT)
-	dh_auto_configure --builddirectory=build-qt6 -- -DCMAKE_BUILD_TYPE=debug -DENABLE_QT6=ON $(ENABLE_MIRCLIENT)
+	dh_auto_configure --builddirectory=build-qt5 -- \
+		-DCMAKE_BUILD_TYPE=debug \
+		-Denable_mirclient=$(UBUNTU_TOUCH) \
+		-Denable_lcov=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),ON,OFF)
+	dh_auto_configure --builddirectory=build-qt6 -- \
+		-DCMAKE_BUILD_TYPE=debug \
+		-DENABLE_QT6=ON \
+		-Denable_mirclient=$(UBUNTU_TOUCH) \
+		-Denable_lcov=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),ON,OFF)
 
 override_dh_auto_build:
 	dh_auto_build --builddirectory=build-qt5
@@ -38,8 +45,8 @@ override_dh_auto_clean:
 	dh_auto_clean --builddirectory=build-qt5
 	dh_auto_clean --builddirectory=build-qt6
 
-override_dh_missing:
-	dh_missing --fail-missing
-
 override_dh_apparmor:
 	dh_apparmor --profile-name=lomiri-url-dispatcher-bad-url-helper -p lomiri-url-dispatcher
+
+get-orig-source:
+	uscan --noconf --force-download --rename --download-current-version --destdir=..

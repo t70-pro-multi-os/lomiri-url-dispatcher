@@ -1,2 +1,2 @@
-# WIP: https://gitlab.com/ubports/core/lomiri-url-dispatcher/-/issues/1
-lomiri-url-dispatcher-tools: binary-without-manpage usr/bin/lomiri-url-dispatcher
+# WIP: https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/issues/1
+lomiri-url-dispatcher-tools: no-manual-page [usr/bin/lomiri-url-dispatcher]

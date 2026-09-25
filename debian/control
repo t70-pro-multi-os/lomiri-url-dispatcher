@@ -1,49 +1,48 @@
 Source: lomiri-url-dispatcher
+Standards-Version: 4.7.4
+Maintainer: UBports Developers <developers@ubports.com>
+Uploaders:
+ Mike Gabriel <sunweaver@debian.org>,
+ Marius Gripsgard <mariogrip@debian.org>,
 Section: gnome
-Priority: optional
-Maintainer: UBports developers <developers@ubports.com>
-Build-Depends: cmake,
-               cmake-extras (>= 1.2),
-               dbus-test-runner,
-               debhelper-compat (= 12),
+Build-Depends: debhelper-compat (= 13),
                dh-apparmor,
-               dh-python,
+               dh-sequence-python3,
+               cmake,
+               cmake-extras,
+               dbus-test-runner <!nocheck>,
                gcovr,
-               googletest,
+               googletest <!nocheck>,
                intltool,
-               lcov,
+               lcov <!nocheck>,
                libapparmor-dev,
                libdbus-1-dev,
-               libdbustest1-dev (>= 14.04.0),
+               libdbustest1-dev,
                libglib2.0-dev,
                libgtest-dev,
                libjson-glib-dev,
-               libsqlite3-dev,
-               liblomiri-app-launch-dev (>= 0.1.5),
+               liblomiri-app-launch-dev,
                libmir1client-dev | hello,
-               python3,
+               libsqlite3-dev,
                python3-dbusmock,
                python3-fixtures,
-               python3-testtools,
+               python3-testtools <!nocheck>,
                qt6-base-dev,
                qt6-declarative-dev,
                qtbase5-dev,
                qtdeclarative5-dev,
                sqlite3,
                systemd-dev [linux-any],
-Standards-Version: 4.5.1
-Rules-Requires-Root: no
-Homepage: https://gitlab.com/ubports/core/lomiri-url-dispatcher
+Vcs-Browser: https://gitlab.com/ubports/development/core/lomiri-url-dispatcher
+Vcs-Git: https://gitlab.com/ubports/development/core/lomiri-url-dispatcher.git
+Homepage: https://gitlab.com/ubports/development/core/lomiri-url-dispatcher
 
 Package: lomiri-url-dispatcher
 Architecture: any
-Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends},
-Depends: ${misc:Depends},
-         ${shlibs:Depends},
-         lomiri-url-dispatcher-common (>= ${source:Version}),
-# For the bad URL dialog
+Depends: lomiri-url-dispatcher-common (>= ${source:Version}),
          qml-module-lomiri-components,
+         ${misc:Depends},
+         ${shlibs:Depends},
 Description: Lomiri Operating Environment service for requesting URLs to be opened
  Allows applications to request a URL to be opened and handled by another
  process without seeing the list of other applications on the system or
@@ -54,9 +53,8 @@ Description: Lomiri Operating Environment service for requesting URLs to be open
 Package: lomiri-url-dispatcher-common
 Architecture: all
 Multi-Arch: foreign
-Pre-Depends: ${misc:Pre-Depends},
 Depends: ${misc:Depends},
-Description: Lomiri Operating Environment service for requesting URLs to be opened (common files)
+Description: Lomiri Operating Environment service for opening URLs (common files)
  Allows applications to request a URL to be opened and handled by another
  process without seeing the list of other applications on the system or
  starting them inside its own Application Confinement.
@@ -80,7 +78,6 @@ Package: lomiri-url-dispatcher-tools-gui
 Architecture: any
 Depends: lomiri-url-dispatcher (= ${binary:Version}),
          ${misc:Depends},
-         ${shlibs:Depends},
 Description: GUI tools for working with the Lomiri URL Dispatcher
  Allows applications to request a URL to be opened and handled by another
  process without seeing the list of other applications on the system or
@@ -89,13 +86,12 @@ Description: GUI tools for working with the Lomiri URL Dispatcher
  This package provides GUI tools for working with the Lomiri URL Dispatcher.
 
 Package: liblomiri-url-dispatcher0
-Section: libs
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends},
-Depends: ${misc:Depends},
+Section: libs
+Depends: lomiri-url-dispatcher-common (>= ${source:Version}),
+         ${misc:Depends},
          ${shlibs:Depends},
-         lomiri-url-dispatcher-common (>= ${source:Version}),
 Suggests: lomiri-url-dispatcher (= ${binary:Version}),
 Description: Library for sending requests to the Lomiri URL Dispatcher
  Allows applications to request a URL to be opened and handled by another
@@ -105,14 +101,12 @@ Description: Library for sending requests to the Lomiri URL Dispatcher
  This package contains shared libraries to be used by applications.
 
 Package: liblomiri-url-dispatcher-dev
-Section: libdevel
 Architecture: any
 Multi-Arch: same
-Pre-Depends: ${misc:Pre-Depends},
+Section: libdevel
 Depends: libglib2.0-dev,
          liblomiri-url-dispatcher0 (= ${binary:Version}),
          ${misc:Depends},
-         ${shlibs:Depends},
 Description: Development files for consumers of the Lomiri URL Dispatcher
  Allows applications to request a URL to be opened and handled by another
  process without seeing the list of other applications on the system or
@@ -122,11 +116,10 @@ Description: Development files for consumers of the Lomiri URL Dispatcher
 
 Package: lomiri-url-dispatcher-testability
 Architecture: all
-Depends: ${misc:Depends},
-         python3,
-         python3-dbusmock,
-         python3-dbus,
+Depends: python3-dbusmock,
          python3-fixtures,
+         ${misc:Depends},
+         ${python3:Depends},
 Description: Fake Lomiri URL Dispatcher for use in testing
  Allows applications to request a URL to be opened and handled by another
  process without seeing the list of other applications on the system or
