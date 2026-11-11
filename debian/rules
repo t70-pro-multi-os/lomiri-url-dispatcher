@@ -9,6 +9,8 @@ export URL_DISPATCHER_DISABLE_RECOVERABLE_ERROR=1
 SOURCE_FORMAT = $(shell dpkg-source --print-format . | tr -d "3.0() ")
 DPKG_VENDOR = $(shell dpkg-vendor --query vendor)
 
+# Used to be used for Mirclient enablement
+# keeping for reference/future use
 UBUNTU_TOUCH = OFF
 ifeq ($(DPKG_VENDOR),Ubuntu)
 ifeq ($(SOURCE_FORMAT),native)
@@ -22,12 +24,12 @@ endif
 override_dh_auto_configure:
 	dh_auto_configure --builddirectory=build-qt5 -- \
 		-DCMAKE_BUILD_TYPE=debug \
-		-Denable_mirclient=$(UBUNTU_TOUCH) \
+		-Denable_mirclient=OFF \
 		-Denable_lcov=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),ON,OFF)
 	dh_auto_configure --builddirectory=build-qt6 -- \
 		-DCMAKE_BUILD_TYPE=debug \
 		-DENABLE_QT6=ON \
-		-Denable_mirclient=$(UBUNTU_TOUCH) \
+		-Denable_mirclient=OFF \
 		-Denable_lcov=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),ON,OFF)
 
 override_dh_auto_build:
