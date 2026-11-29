@@ -1,3 +1,18 @@
+lomiri-url-dispatcher (0.1.5+0~20261113101118.130+ubports26.04.1~1.gbp787afc+t70pro1) resolute; urgency=medium
+
+  * Default apps: the user's XDG default for a scheme (mimeapps.list)
+    chooses its handler, desktop entries declaring x-scheme-handler/<scheme>
+    (legacy, snap, AppImage) are handlers too, all started through
+    lomiri-app-launch; ListHandlers, GetDefault and SetDefault for System
+    Settings.
+  * The dispatcher is the session's URL handler for xdg-open, GIO and
+    xdg-desktop-portal (lomiri-mimeapps.list, lomiri-portals.conf).
+  * A path unit keeps the dispatcher the handler after another program
+    writes a default into the user's mimeapps.list.
+  * Ties between registered handlers go to the file name.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 12:53:17 +0900
+
 lomiri-url-dispatcher (0.1.5) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-url-dispatcher. See

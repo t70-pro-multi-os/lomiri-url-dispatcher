@@ -1,1 +1,4 @@
 usr/bin/lomiri-url-dispatcher
+usr/share/applications/lomiri-mimeapps.list
+usr/share/applications/lomiri-url-dispatcher.desktop
+usr/share/xdg-desktop-portal/

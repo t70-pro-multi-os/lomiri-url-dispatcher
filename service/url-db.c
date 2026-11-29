@@ -190,8 +190,24 @@ url_db_insert_url (sqlite3 * db, const gchar * filename, const gchar * protocol,
 	return TRUE;
 }
 
-gchar *
-url_db_find_url (sqlite3 * db, const gchar * protocol, const gchar * domainsuffix)
+/* The app id a .url-dispatcher file registers: its name without the suffix */
+static gchar *
+appid_for_config_file (const gchar * filename)
+{
+	gchar * basename = g_path_get_basename(filename);
+	gchar * suffix = g_strrstr(basename, ".url-dispatcher");
+	if (suffix != NULL) /* This should never not happen, but it's too scary not to throw this 'if' in */
+		suffix[0] = '\0';
+	return basename;
+}
+
+/* The first handler of @protocol for @domainsuffix. With @domain_only, only
+   handlers registered for a domain count (an app for its own web site);
+   otherwise handlers for the whole protocol count too, after them. Ties go
+   to the file name, so that the answer does not depend on the order the
+   files were read in. */
+static gchar *
+find_url (sqlite3 * db, const gchar * protocol, const gchar * domainsuffix, gboolean domain_only)
 {
 	g_return_val_if_fail(db != NULL, NULL);
 	g_return_val_if_fail(protocol != NULL, NULL);
@@ -202,7 +218,9 @@ url_db_find_url (sqlite3 * db, const gchar * protocol, const gchar * domainsuffi
 
 	sqlite3_stmt * stmt;
 	if (sqlite3_prepare_v2(db,
-			"select configfiles.name from configfiles, urls where urls.sourcefile = configfiles.rowid and urls.protocol = ?1 and ?2 like '%' || urls.domainsuffix order by length(urls.domainsuffix) desc limit 1",
+			domain_only ?
+			"select configfiles.name from configfiles, urls where urls.sourcefile = configfiles.rowid and urls.protocol = ?1 and urls.domainsuffix != '' and ?2 like '%' || urls.domainsuffix order by length(urls.domainsuffix) desc, configfiles.name asc limit 1" :
+			"select configfiles.name from configfiles, urls where urls.sourcefile = configfiles.rowid and urls.protocol = ?1 and ?2 like '%' || urls.domainsuffix order by length(urls.domainsuffix) desc, configfiles.name asc limit 1",
 			-1, /* length */
 			&stmt,
 			NULL) != SQLITE_OK) {
@@ -222,12 +240,7 @@ url_db_find_url (sqlite3 * db, const gchar * protocol, const gchar * domainsuffi
 	gchar * output = NULL;
 	if (filename != NULL) {
 		g_debug("Found file: '%s'", filename);
-		gchar * basename = g_path_get_basename(filename);
-		gchar * suffix = g_strrstr(basename, ".url-dispatcher");
-		if (suffix != NULL) /* This should never not happen, but it's too scary not to throw this 'if' in */
-			suffix[0] = '\0';
-		output = g_strdup(basename);
-		g_free(basename);
+		output = appid_for_config_file(filename);
 		g_free(filename);
 	}
 
@@ -240,6 +253,54 @@ url_db_find_url (sqlite3 * db, const gchar * protocol, const gchar * domainsuffi
 	}
 
 	return output;
+}
+
+gchar *
+url_db_find_url (sqlite3 * db, const gchar * protocol, const gchar * domainsuffix)
+{
+	return find_url(db, protocol, domainsuffix, FALSE);
+}
+
+gchar *
+url_db_find_url_for_domain (sqlite3 * db, const gchar * protocol, const gchar * domainsuffix)
+{
+	return find_url(db, protocol, domainsuffix, TRUE);
+}
+
+/* The app ids registered for all of @protocol (no domain), by file name */
+GList *
+url_db_protocol_handlers (sqlite3 * db, const gchar * protocol)
+{
+	g_return_val_if_fail(db != NULL, NULL);
+	g_return_val_if_fail(protocol != NULL, NULL);
+
+	sqlite3_stmt * stmt;
+	if (sqlite3_prepare_v2(db,
+			"select configfiles.name from configfiles, urls where urls.sourcefile = configfiles.rowid and urls.protocol = ?1 and urls.domainsuffix = '' order by configfiles.name asc",
+			-1, /* length */
+			&stmt,
+			NULL) != SQLITE_OK) {
+		g_warning("Unable to parse SQL to find handlers: %s", sqlite3_errmsg(db));
+		return NULL;
+	}
+
+	sqlite3_bind_text(stmt, 1, protocol, -1, SQLITE_TRANSIENT);
+
+	GList * appids = NULL;
+	int exec_status = SQLITE_ROW;
+	while ((exec_status = sqlite3_step(stmt)) == SQLITE_ROW) {
+		appids = g_list_prepend(appids, appid_for_config_file((const gchar *)sqlite3_column_text(stmt, 0)));
+	}
+
+	sqlite3_finalize(stmt);
+
+	if (exec_status != SQLITE_DONE) {
+		g_warning("Unable to execute query: %s", sqlite3_errmsg(db));
+		g_list_free_full(appids, g_free);
+		return NULL;
+	}
+
+	return g_list_reverse(appids);
 }
 
 GList *

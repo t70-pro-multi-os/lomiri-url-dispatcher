@@ -1,0 +1,9 @@
+[Unit]
+Description=Lomiri URL dispatcher as the session's URL handler (XDG defaults)
+
+[Service]
+Type=oneshot
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/lomiri-url-dispatcher/lomiri-xdg-defaults
+
+[Install]
+WantedBy=graphical-session.target

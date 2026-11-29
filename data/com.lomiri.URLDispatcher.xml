@@ -9,5 +9,22 @@
 			<arg type="as" name="urls" direction="in" />
 			<arg type="as" name="appids" direction="out" />
 		</method>
+		<!-- Default apps (System Settings; unconfined callers only) -->
+		<!-- The apps that can open URLs of a scheme: desktop id, app id, name, icon -->
+		<method name="ListHandlers">
+			<arg type="s" name="scheme" direction="in" />
+			<arg type="a(ssss)" name="handlers" direction="out" />
+		</method>
+		<!-- The app a URL of the scheme opens with, and whether the user chose it -->
+		<method name="GetDefault">
+			<arg type="s" name="scheme" direction="in" />
+			<arg type="s" name="desktopid" direction="out" />
+			<arg type="b" name="userset" direction="out" />
+		</method>
+		<!-- Choose the app for a scheme (a desktop id from ListHandlers); "" goes back to the system's choice -->
+		<method name="SetDefault">
+			<arg type="s" name="scheme" direction="in" />
+			<arg type="s" name="desktopid" direction="in" />
+		</method>
 	</interface>
 </node>

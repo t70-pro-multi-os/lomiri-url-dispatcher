@@ -17,8 +17,11 @@
  *
  */
 
+#include <stdlib.h>
 #include <gio/gio.h>
+#include <sys/apparmor.h>
 #include <lomiri-app-launch.h>
+#include "default-apps.h"
 #include "dispatcher.h"
 #include "service-iface.h"
 #include "url-db.h"
@@ -419,6 +422,180 @@ test_url_cb (GObject * skel, GDBusMethodInvocation * invocation, const gchar * c
 	return TRUE;
 }
 
+/* The default app methods are for System Settings: a confined app may not
+   list the user's apps (the dispatcher exists so that it never sees them)
+   nor choose itself as a handler. */
+static gboolean
+caller_unconfined (GDBusMethodInvocation * invocation)
+{
+	unsigned int pid = _get_pid_from_dbus(g_dbus_method_invocation_get_connection(invocation),
+	                                      g_dbus_method_invocation_get_sender(invocation));
+	if (pid == 0) {
+		return FALSE;
+	}
+
+	char * label = NULL;
+	gboolean unconfined = TRUE;
+	/* No label (AppArmor off) is no confinement */
+	if (aa_gettaskcon(pid, &label, NULL) >= 0 && label != NULL) {
+		unconfined = g_strcmp0(label, "unconfined") == 0;
+	}
+	free(label);
+
+	if (!unconfined) {
+		g_dbus_method_invocation_return_error(invocation, G_DBUS_ERROR, G_DBUS_ERROR_ACCESS_DENIED,
+			"Only unconfined programs may see or change the default apps");
+	}
+
+	return unconfined;
+}
+
+static gboolean
+check_scheme (GDBusMethodInvocation * invocation, const gchar * scheme)
+{
+	if (!default_apps_valid_scheme(scheme)) {
+		g_dbus_method_invocation_return_error(invocation, G_DBUS_ERROR, G_DBUS_ERROR_INVALID_ARGS,
+			"'%s' is not a URL scheme", scheme);
+		return FALSE;
+	}
+	return TRUE;
+}
+
+/* The apps that can be chosen for @scheme: the registered ones, then the
+   desktop entries declaring it, each once, as (desktop id, app id) in a
+   list of pairs */
+static GList *
+scheme_handlers (const gchar * scheme)
+{
+	GList * handlers = NULL;
+	GHashTable * seen = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+
+	GList * registered = url_db_protocol_handlers(urldb, scheme);
+	for (GList * l = registered; l != NULL; l = l->next) {
+		gchar * desktop_id = default_apps_desktop_id_for_appid(l->data);
+		if (desktop_id != NULL && !g_hash_table_contains(seen, desktop_id)) {
+			g_hash_table_add(seen, g_strdup(desktop_id));
+			handlers = g_list_prepend(handlers, desktop_id);
+			handlers = g_list_prepend(handlers, g_strdup(l->data));
+		} else {
+			g_free(desktop_id);
+		}
+	}
+	g_list_free_full(registered, g_free);
+
+	GList * candidates = default_apps_candidates(scheme, TRUE);
+	for (GList * l = candidates; l != NULL; l = l->next) {
+		const gchar * desktop_id = g_app_info_get_id(G_APP_INFO(l->data));
+		if (g_hash_table_contains(seen, desktop_id)) {
+			continue;
+		}
+		gchar * appid = default_apps_appid_for_desktop_id(desktop_id);
+		if (appid != NULL) {
+			g_hash_table_add(seen, g_strdup(desktop_id));
+			handlers = g_list_prepend(handlers, g_strdup(desktop_id));
+			handlers = g_list_prepend(handlers, appid);
+		}
+	}
+	g_list_free_full(candidates, g_object_unref);
+
+	g_hash_table_unref(seen);
+	/* Built backwards in (app id, desktop id) order: now (desktop id, app id) */
+	return g_list_reverse(handlers);
+}
+
+static gboolean
+list_handlers_cb (GObject * skel, GDBusMethodInvocation * invocation, const gchar * scheme, gpointer user_data)
+{
+	if (!caller_unconfined(invocation) || !check_scheme(invocation, scheme)) {
+		return TRUE;
+	}
+
+	GVariantBuilder builder;
+	g_variant_builder_init(&builder, G_VARIANT_TYPE("a(ssss)"));
+
+	GList * handlers = scheme_handlers(scheme);
+	for (GList * l = handlers; l != NULL && l->next != NULL; l = l->next->next) {
+		const gchar * desktop_id = l->data;
+		const gchar * appid = l->next->data;
+		GDesktopAppInfo * info = g_desktop_app_info_new(desktop_id);
+		if (info == NULL) {
+			continue;
+		}
+
+		GIcon * icon = g_app_info_get_icon(G_APP_INFO(info));
+		gchar * iconstr = icon != NULL ? g_icon_to_string(icon) : NULL;
+		g_variant_builder_add(&builder, "(ssss)", desktop_id, appid,
+		                      g_app_info_get_display_name(G_APP_INFO(info)),
+		                      iconstr != NULL ? iconstr : "");
+		g_free(iconstr);
+		g_object_unref(info);
+	}
+	g_list_free_full(handlers, g_free);
+
+	g_dbus_method_invocation_return_value(invocation, g_variant_new("(a(ssss))", &builder));
+	return TRUE;
+}
+
+static gboolean
+get_default_cb (GObject * skel, GDBusMethodInvocation * invocation, const gchar * scheme, gpointer user_data)
+{
+	if (!caller_unconfined(invocation) || !check_scheme(invocation, scheme)) {
+		return TRUE;
+	}
+
+	gchar * desktop_id = default_apps_get_user_default(scheme);
+	gboolean userset = desktop_id != NULL;
+
+	if (desktop_id == NULL) {
+		/* What a URL with no domain would open */
+		gchar * appid = dispatcher_protocol_to_appid(scheme, NULL);
+		if (appid != NULL) {
+			desktop_id = default_apps_desktop_id_for_appid(appid);
+			g_free(appid);
+		}
+	}
+
+	g_dbus_method_invocation_return_value(invocation,
+		g_variant_new("(sb)", desktop_id != NULL ? desktop_id : "", userset));
+	g_free(desktop_id);
+	return TRUE;
+}
+
+static gboolean
+set_default_cb (GObject * skel, GDBusMethodInvocation * invocation, const gchar * scheme, const gchar * desktop_id, gpointer user_data)
+{
+	if (!caller_unconfined(invocation) || !check_scheme(invocation, scheme)) {
+		return TRUE;
+	}
+
+	/* Only an app that handles the scheme may become its default */
+	if (desktop_id != NULL && desktop_id[0] != '\0') {
+		gboolean handles = FALSE;
+		GList * handlers = scheme_handlers(scheme);
+		for (GList * l = handlers; l != NULL && l->next != NULL && !handles; l = l->next->next) {
+			handles = g_strcmp0(l->data, desktop_id) == 0;
+		}
+		g_list_free_full(handlers, g_free);
+
+		if (!handles) {
+			g_dbus_method_invocation_return_error(invocation, G_DBUS_ERROR, G_DBUS_ERROR_INVALID_ARGS,
+				"'%s' does not handle '%s' URLs", desktop_id, scheme);
+			return TRUE;
+		}
+	}
+
+	GError * error = NULL;
+	if (!default_apps_set_user_default(scheme, desktop_id, &error)) {
+		g_dbus_method_invocation_return_error(invocation, G_DBUS_ERROR, G_DBUS_ERROR_FAILED,
+			"Unable to set the default app for '%s': %s", scheme, error->message);
+		g_error_free(error);
+		return TRUE;
+	}
+
+	g_dbus_method_invocation_return_value(invocation, NULL);
+	return TRUE;
+}
+
 /* Determine the domain for an intent using the package variable */
 static gchar *
 intent_domain (const gchar * url)
@@ -433,6 +610,35 @@ intent_domain (const gchar * url)
 	}
 
 	return domain;
+}
+
+/* The app for a URL of @protocol on @domain:
+   1. an app registered for that domain (an app for its own web site),
+   2. the app the user chose for the protocol (default-apps.h),
+   3. an app registered for the whole protocol (.url-dispatcher files),
+   4. an app whose desktop entry declares x-scheme-handler/<protocol>. */
+gchar *
+dispatcher_protocol_to_appid (const gchar * protocol, const gchar * domain)
+{
+	gchar * appid = url_db_find_url_for_domain(urldb, protocol, domain);
+
+	if (appid == NULL && g_strcmp0(protocol, "intent") != 0) {
+		gchar * desktop_id = default_apps_get_user_default(protocol);
+		if (desktop_id != NULL) {
+			appid = default_apps_appid_for_desktop_id(desktop_id);
+			g_free(desktop_id);
+		}
+	}
+
+	if (appid == NULL) {
+		appid = url_db_find_url(urldb, protocol, domain);
+	}
+
+	if (appid == NULL && g_strcmp0(protocol, "intent") != 0) {
+		appid = default_apps_first_candidate_appid(protocol);
+	}
+
+	return appid;
 }
 
 /* The core of the URL handling */
@@ -498,7 +704,7 @@ dispatcher_url_to_appid (const gchar * url, gchar ** out_appid, const gchar ** o
 			domain = g_match_info_fetch(genericmatch, 2);
 		}
 
-		*out_appid = url_db_find_url(urldb, protocol, domain);
+		*out_appid = dispatcher_protocol_to_appid(protocol, domain);
 		g_debug("Protocol '%s' for domain '%s' resulting in app id '%s'", protocol, domain, *out_appid);
 
 		if (*out_appid != NULL) {
@@ -605,6 +811,9 @@ dispatcher_init (GMainLoop * mainloop, OverlayTracker * intracker)
 	skel = service_iface_com_lomiri_urldispatcher_skeleton_new();
 	g_signal_connect(skel, "handle-dispatch-url", G_CALLBACK(dispatch_url_cb), NULL);
 	g_signal_connect(skel, "handle-test-url", G_CALLBACK(test_url_cb), NULL);
+	g_signal_connect(skel, "handle-list-handlers", G_CALLBACK(list_handlers_cb), NULL);
+	g_signal_connect(skel, "handle-get-default", G_CALLBACK(get_default_cb), NULL);
+	g_signal_connect(skel, "handle-set-default", G_CALLBACK(set_default_cb), NULL);
 
 	return TRUE;
 }

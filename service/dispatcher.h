@@ -28,6 +28,7 @@ G_BEGIN_DECLS
 gboolean dispatcher_init (GMainLoop * mainloop, OverlayTracker * tracker);
 gboolean dispatcher_shutdown ();
 gboolean dispatcher_is_name_acquired ();
+gchar * dispatcher_protocol_to_appid (const gchar * protocol, const gchar * domain);
 gboolean dispatcher_url_to_appid (const gchar * url, gchar ** out_appid, const gchar ** out_url);
 gboolean dispatcher_appid_restrict (const gchar * appid, const gchar * package);
 gboolean dispatcher_is_overlay (const gchar * appid);

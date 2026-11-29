@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=URL Dispatcher
+Comment=Opens links and other URLs with the app chosen for them
+# Without LD_LIBRARY_PATH: xdg-open runs this from AppImages, whose runtime
+# points it at the AppImage's own libraries.
+Exec=env -u LD_LIBRARY_PATH lomiri-url-dispatcher %u
+NoDisplay=true
+Terminal=false
+MimeType=x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/mailto;x-scheme-handler/tel;x-scheme-handler/sms;x-scheme-handler/geo;x-scheme-handler/settings;x-scheme-handler/appid;x-scheme-handler/application;x-scheme-handler/message;

@@ -1,0 +1,11 @@
+[Unit]
+Description=Lomiri URL dispatcher: the session's URL handler after a change of the user's defaults
+
+[Path]
+# Another program (xdg-settings, xdg-mime, GIO) wrote a default into the
+# user's mimeapps.list: the dispatcher stays the session's handler and
+# starts that app.
+PathChanged=%h/.config/mimeapps.list
+
+[Install]
+WantedBy=graphical-session.target

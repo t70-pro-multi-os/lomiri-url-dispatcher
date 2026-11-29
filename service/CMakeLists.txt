@@ -38,6 +38,8 @@ if(enable_mirclient)
 endif()
 
 add_library(dispatcher-lib STATIC
+	default-apps.h
+	default-apps.c
 	dispatcher.h
 	dispatcher.c
 	glib-thread.h
@@ -112,20 +114,28 @@ set_target_properties(update-directory PROPERTIES OUTPUT_NAME "lomiri-update-dir
 target_link_libraries(update-directory ${GIO2_LIBRARIES} ${JSONGLIB_LIBRARIES} url-db-lib)
 
 ###########################
+# XDG defaults
+###########################
+
+add_executable(xdg-defaults xdg-defaults.c)
+set_target_properties(xdg-defaults PROPERTIES OUTPUT_NAME "lomiri-xdg-defaults")
+target_link_libraries(xdg-defaults dispatcher-lib)
+
+###########################
 # Coverage
 ###########################
 set_property(
   GLOBAL
   APPEND
   PROPERTY
-  COVERAGE_TARGETS dispatcher-lib url-db-lib service-exec update-directory)
+  COVERAGE_TARGETS dispatcher-lib url-db-lib service-exec update-directory xdg-defaults)
 
 ###########################
 # Installation
 ###########################
 
 install(
-  TARGETS service-exec update-directory
+  TARGETS service-exec update-directory xdg-defaults
   RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_LIBEXECDIR}/lomiri-url-dispatcher"
 )
 

@@ -41,6 +41,11 @@ gboolean      url_db_insert_url                     (sqlite3 *      db,
 gchar *       url_db_find_url                       (sqlite3 *      db,
                                                      const gchar *  protocol,
                                                      const gchar *  domainsuffix);
+gchar *       url_db_find_url_for_domain            (sqlite3 *      db,
+                                                     const gchar *  protocol,
+                                                     const gchar *  domainsuffix);
+GList *       url_db_protocol_handlers              (sqlite3 *      db,
+                                                     const gchar *  protocol);
 GList *       url_db_files_for_dir                  (sqlite3 *      db,
                                                      const gchar *  dir);
 gboolean      url_db_remove_file                    (sqlite3 *      db,

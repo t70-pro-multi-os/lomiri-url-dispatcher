@@ -1,0 +1,15 @@
+# Links and other URLs go through the Lomiri URL dispatcher: it starts the app
+# chosen for them (System Settings > Default apps, or the user's mimeapps.list)
+# through lomiri-app-launch, so that Lomiri manages it.
+[Default Applications]
+x-scheme-handler/http=lomiri-url-dispatcher.desktop;
+x-scheme-handler/https=lomiri-url-dispatcher.desktop;
+x-scheme-handler/mailto=lomiri-url-dispatcher.desktop;
+x-scheme-handler/tel=lomiri-url-dispatcher.desktop;
+x-scheme-handler/sms=lomiri-url-dispatcher.desktop;
+x-scheme-handler/geo=lomiri-url-dispatcher.desktop;
+x-scheme-handler/settings=lomiri-url-dispatcher.desktop;
+x-scheme-handler/appid=lomiri-url-dispatcher.desktop;
+x-scheme-handler/application=lomiri-url-dispatcher.desktop;
+x-scheme-handler/message=lomiri-url-dispatcher.desktop;
+

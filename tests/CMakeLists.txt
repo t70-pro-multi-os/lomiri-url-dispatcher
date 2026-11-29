@@ -57,6 +57,21 @@ target_link_libraries (dispatcher-test
 add_test (dispatcher-test dispatcher-test)
 
 ###########################
+# Default apps test
+###########################
+
+add_executable (default-apps-test default-apps-test.cc)
+target_link_libraries (default-apps-test
+	dispatcher-lib
+	mock-lib
+	gtest
+	${LOMIRI_APP_LAUNCH_LIBRARIES}
+	${DBUSTEST_LIBRARIES}
+	${GMOCK_LIBRARIES})
+
+add_test (default-apps-test default-apps-test)
+
+###########################
 # lib test
 ###########################
 
@@ -147,6 +162,7 @@ set_property(
   APPEND
   PROPERTY COVERAGE_TESTS
 
+  default-apps-test
   directory-update-test
   dispatcher-test
   exec-tool-test
