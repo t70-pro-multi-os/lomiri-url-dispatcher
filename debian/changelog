@@ -1,3 +1,11 @@
+lomiri-url-dispatcher (0.1.5+0~20261113101118.130+ubports26.04.1~1.gbp787afc+t70pro2) unstable; urgency=medium
+
+  * The XDG defaults service has no start limit: a burst of writes to
+    mimeapps.list made systemd stop it (start-limit-hit) and fail its path
+    unit, seen on the tablet.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 16:20:00 +0900
+
 lomiri-url-dispatcher (0.1.5+0~20261113101118.130+ubports26.04.1~1.gbp787afc+t70pro1) resolute; urgency=medium
 
   * Default apps: the user's XDG default for a scheme (mimeapps.list)

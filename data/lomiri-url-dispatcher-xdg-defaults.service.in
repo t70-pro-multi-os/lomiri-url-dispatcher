@@ -1,4 +1,8 @@
 [Unit]
+# Every write of mimeapps.list starts this; a program writing it several
+# times in a row (a browser making itself the default) must not make
+# systemd stop starting it (start-limit-hit, which also fails the path unit).
+StartLimitIntervalSec=0
 Description=Lomiri URL dispatcher as the session's URL handler (XDG defaults)
 
 [Service]
