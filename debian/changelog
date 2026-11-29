@@ -1,3 +1,10 @@
+lomiri-url-dispatcher (0.1.5+0~20261113101118.130+ubports26.04.1~1.gbp787afc+t70pro3) unstable; urgency=medium
+
+  * Korean: the unknown address dialog, the GUI and both desktop entries
+    translated.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 00:10:00 +0900
+
 lomiri-url-dispatcher (0.1.5+0~20261113101118.130+ubports26.04.1~1.gbp787afc+t70pro2) unstable; urgency=medium
 
   * The XDG defaults service has no start limit: a burst of writes to

@@ -18,33 +18,33 @@ msgstr ""
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:3
 msgid "Lomiri URL Dispatcher GUI"
-msgstr ""
+msgstr "Lomiri URL 디스패처 GUI"
 
 #: gui/lomiri-url-dispatcher-gui.desktop.in:7
 msgid "Lomiri;URL;dispatcher;request;open;application;"
-msgstr ""
+msgstr "Lomiri;URL;디스패처;요청;열기;앱;"
 
 #: data/bad-url.qml:31
 msgid "Unrecognized Address"
-msgstr ""
+msgstr "알 수 없는 주소"
 
 #: data/bad-url.qml:32
 #, qt-format
 msgid "Cannot open “%1” addresses."
-msgstr ""
+msgstr "“%1” 주소는 열 수 없습니다."
 
 #: data/bad-url.qml:35
 msgid "OK"
-msgstr ""
+msgstr "확인"
 
 #: gui/lomiri-url-dispatcher-gui.qml:10
 msgid "URL Dispatcher GUI"
-msgstr ""
+msgstr "URL 디스패처 GUI"
 
 #: gui/lomiri-url-dispatcher-gui.qml:32
 msgid "URL (e.g. 'https://example.com')"
-msgstr ""
+msgstr "URL(예: 'https://example.com')"
 
 #: gui/lomiri-url-dispatcher-gui.qml:46
 msgid "Send URL"
-msgstr ""
+msgstr "URL 보내기"
